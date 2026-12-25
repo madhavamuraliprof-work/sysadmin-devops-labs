@@ -4,7 +4,7 @@
 - **Last Updated:** 2026-12-25
 - **Priority Gate:** Clear BTech CSE Exam on **Jan 7, 2027** (0 active backlogs). Max light study/lab until Jan 7; full sprint Jan 8 – Feb 2.
 - **Current Lab:** `L08` — File ownership (`chown`, `chgrp`, SGID `2750`) — fix broken `nginx` web root.
-- **Completed Count:** `11 / 36` (`G01–G07`, `L01`, `L02`, `L07`, `L11` verified & redone alone).
+- **Completed Count:** `11 / 39` (`G01–G07`, `L01`, `L02`, `L07`, `L11` verified & redone alone).
 - **Weak Areas to Drill:** (1) Command spacing/flags (`df -h`, `rpm -V` — check `man`/`--help` first), (2) Case sensitivity (`Tab` complete paths), (3) `grep -iEn` + `| tail -n 20` on large logs, (4) Clean `git status` before starting next lab.
 - **Next Exact Command:** `ssh rocky@192.168.116.133` -> `script ~/L08-ownership-2026-12-25.txt` -> `mkdir -p ~/labex-work/L08 && cd ~/labex-work/L08`
 
@@ -30,7 +30,7 @@
    - (2) Trainee answers **3 interview questions** from memory,
    - (3) Trainee confirms **solo redo** without notes.
 4. **End of Every Lab:** Give the trainee (a) the updated 6-line `RESUME HERE` block, (b) 1 short runbook line (`symptom -> command -> fix`), and (c) plain `git add / commit / push` commands.
-5. **Scope Guard:** Do NOT add Docker, Kubernetes, Terraform, or CI/CD until all 36 core labs below are done.
+5. **Scope Guard:** Do NOT add Docker, Kubernetes, Terraform, or CI/CD until all 39 core labs below are done.
 6. **Zero-Script Proof Rule:** Never generate verify.sh or checks.txt. Every lab has only README.md + output/ (clean copy-pasted terminal output and/or screenshots from the trainee's own run). Only real commands executed by the trainee go into the repo.
 7. **Humanised & Minimal Docs Rule:** Keep all runbook lines, READMEs, and incident/RCA reports short, plain-English, and humanised—no robotic filler, bloated templates, or corporate jargon.
 
@@ -45,6 +45,7 @@
 ### Phase 2: NOC Core & Triage — [Finish to START APPLYING]
 - [x] **11 (`L11`):** Log search (`grep -iEn`, `wc -l`, `awk`) — extract errors & counts cleanly.
 - [ ] **12 (`L08`):** File ownership (`chown`, `chgrp`, SGID `2750`) — fix broken `nginx` web root.
+- [ ] **12a (`R16`):** SELinux web root (`ls -Z`, `semanage fcontext`, `restorecon`).
 - [ ] **13 (`L16`):** User onboarding (`useradd`, `chage`, `/etc/skel`, SSH prep).
 - [ ] **14 (`L18`):** Least-privilege `sudo` (`visudo`, `/etc/sudoers.d/`).
 - [ ] **15 (`L22`):** Service recovery (`systemctl` status/enable/restart/overrides).
@@ -52,6 +53,8 @@
 - [ ] **17 (`L19`):** Process & I/O inspection (`ps aux`, `top`, `vmstat`, `iostat`).
 - [ ] **18 (`L20`):** Process signals (`SIGTERM 15` vs `SIGKILL 9`, zombie cleanup).
 - [ ] **19 (`L24`):** Disk full alert (`df`, `du`, `lsblk`, `lsof +L1`) -> **`RCA-01`**.
+- [ ] **19a (`L28`):** Backup & restore (`tar`, `rsync`, test the restore).
+- [ ] **19b (`R25`):** Failed mount rescue (`/etc/fstab`, `blkid`, `mount -a`, LVM basics).
 - [ ] **20 (`N01`):** NOC networking basics (subnetting, ARP, routing, DHCP, 3-way handshake).
 - [ ] **21 (`L25`):** Network identity (`ip a`, `ip r`, `ss -tulpn`).
 - [ ] **22 (`L41`):** Connectivity triage (`ping`, `traceroute`, `curl -v`, `tcpdump`) -> **`RCA-02`**.
