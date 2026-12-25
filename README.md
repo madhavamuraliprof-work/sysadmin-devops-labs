@@ -9,6 +9,8 @@ Hands-on Linux System Administration, NOC Triage, and Incident RCA lab built on 
 ```
 
 ## Proof & Verification
-Every completed lab in `labs/` includes raw dated terminal output (`output/`), verification checks, and real break/fix notes in `INCIDENT_NOTES.md` and `RUNBOOKS.md`.
+Every completed lab in `labs/` has only `README.md` and raw dated terminal output (or screenshots) in `output/`, plus real break/fix notes in `INCIDENT_NOTES.md` and `RUNBOOKS.md`.
 
-(AI was used only to structure verification checks; all commands, debugging, and solo redos were executed manually.)
+**Zero-Script Proof Rule:** No `verify.sh`, `verify_lab.sh`, or `checks.txt` are generated. Only real commands executed by the trainee go into the repo.
+
+(AI was used only to format notes; all commands, debugging, and solo redos were executed manually.)

@@ -8,9 +8,6 @@ Date: 2026-12-23   Distro: Rocky Linux 9.9 (Blue Onyx) VM @ 192.168.116.133   Ho
 - Move with relative (`cd ..`, `cd rocky/`) and absolute (`cd /home/rocky/`) paths and confirm each move with `pwd`.
 - Notice how the interactive prompt reflects the current directory; no sudo, no file changes, `~/labex-work/Git` untouched.
 
-## Checks written before verification
-See `checks.txt` — 10 read-only checks tied to the trainee's dated `script` recording plus the G07 Git state guard. Broken-state run before the lab: `output/verify-broken-2026-12-23.txt` (`1 pass, 9 fail`).
-
 ## What actually happened (observed 2026-12-23)
 - Trainee recorded their own SSH terminal (`pts/0`) with `script` from 22:35:57 to 22:39:14 IST: `output/filesystem-2026-12-23.txt` (1,641 B on Rocky, copied read-only into this lab folder).
 - Commands run: `pwd`, `cd ..`, `cd`, `ls`, `ls -a`, `cd ..`, `ls`, `cd rocky/`, `pwd`, `cd ..`, `pwd`, `cd rocky/`, `pwd`, `cd /home/rocky/`, `pwd`, `exit`.
@@ -22,9 +19,8 @@ See `checks.txt` — 10 read-only checks tied to the trainee's dated `script` re
 None. No errors in the recording; no system changes or sudo. The initial `cd ..` followed by bare `cd` returned to home before listing, which is normal.
 
 ## Verify
-`./verify_lab.sh  ->  output/verify-2026-12-23.txt`
-Raw check output: `output/filesystem-2026-12-23.txt`.
-Result: 9 pass, 1 fail before README was written; final run after README written below.
+Raw output: `output/verify-2026-12-23.txt`
+Raw session output: `output/filesystem-2026-12-23.txt`.
 
 ## Interview answers
 1. The last part of the prompt shows the short name of the current directory: `~` for `/home/rocky`, `home` for `/home`, and `log` when you are in `/var/log`.

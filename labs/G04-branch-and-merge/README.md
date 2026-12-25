@@ -7,9 +7,6 @@ Date: 2026-12-21   Distro: Kali Linux (VM)   Time taken: ~15 min
 - Keep `master` clean while the fix is in progress.
 - Show you can tell which branch you're on and what each branch contains.
 
-## Checks written before verification
-See `checks.txt` — branch state, merge ancestry, note content, and working tree.
-
 ## What actually happened (observed 2026-12-21)
 - Created `fix-incident-note` and committed the added follow-up line there as `0f9dfc5`.
 - While on `master`, `incident-notes.md` was not visible because that file had never been committed on `master` — it only existed in the fix branch's commit.
@@ -21,9 +18,8 @@ See `checks.txt` — branch state, merge ancestry, note content, and working tre
 None reported. The "missing note" on `master` was expected behavior: the file was committed on the fix branch, not on `master` yet.
 
 ## Verify
-`./verify_lab.sh ~/labex-work/Git  ->  output/verify-script-2026-12-21.txt`
+Raw output: `output/verify-script-2026-12-21.txt`
 Raw check output: `output/verify-2026-12-21.txt`
-Result: 8 pass, 0 fail.
 
 ## Interview answers
 1. `incident-notes.md` was staged but never committed on `master`. When I committed on `fix-incident-note`, that staged change went into the fix branch's commit `0f9dfc5`, so `master` at `9ca826c` had no copy of the file. Merging the fix branch made it visible on `master`.

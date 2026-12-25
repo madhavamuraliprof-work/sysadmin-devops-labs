@@ -8,9 +8,6 @@ Date: 2026-12-23   Distro: Rocky Linux 9.9 (Blue Onyx) VM @ 192.168.116.133   Ho
 - Fix only the missing bits with `chmod` (least privilege), no sudo and no system files.
 - Leave `~/labex-work/Git` untouched.
 
-## Checks written before verification
-See `checks.txt` — 11 read-only checks tied to the trainee's dated `script` recording, live read-only final modes on Rocky, and the G07 Git state guard. Broken-state run before the lab: `output/verify-broken-2026-12-23.txt` (`1 pass, 10 fail`).
-
 ## What actually happened (observed 2026-12-23)
 - Trainee recorded their own SSH terminal (`pts/0`) with `script` from 22:51:33 to 23:03 IST: `output/permissions-2026-12-23.txt` (54,654 B on Rocky, copied read-only into this lab folder).
 - Created the practice workspace with relative paths (`mkdir labex-work/L07`, `cd labex-work/L07/`), wrote `ticket.txt` containing `Northstars ops note`, and inspected bits with `ls -l`.
@@ -24,9 +21,8 @@ See `checks.txt` — 11 read-only checks tied to the trainee's dated `script` re
 Nothing on the server broke. The two `Permission denied` errors were reproduced on purpose as the ticket symptom and then fixed with `chmod`. No sudo used; no real incident to log.
 
 ## Verify
-`./verify_lab.sh  ->  output/verify-2026-12-23.txt`
-Raw check output: `output/permissions-2026-12-23.txt`.
-Result: 10 pass, 1 fail before README was written; final run after README written below.
+Raw output: `output/verify-2026-12-23.txt`
+Raw session output: `output/permissions-2026-12-23.txt`.
 
 ## Interview answers
 1. `-` is a regular file (`d` is a directory), followed by three triplets for user, group, and others, where `r=4`, `w=2`, `x=1`. `ticket.txt` was missing read (`4`, fixed to `400`), and `check.sh` was missing execute (`1`, fixed to `744`).

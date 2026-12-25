@@ -7,9 +7,6 @@ Date: 2026-12-22   Distro: Kali Linux (VM)
 - Create a lightweight tag on an earlier commit (no message/tagger object).
 - Don't create new commits or disturb the G06 working state.
 
-## Checks written before verification
-See `checks.txt` — tag list and object types, tag targets, annotated tagger/date/message, commit count, and G06 working state.
-
 ## What actually happened (observed 2026-12-22)
 - Created annotated tag `v1.0.0` on `HEAD` (`93e1656`, the G06 hotfix commit) with the message `hotfix`. `git cat-file -t v1.0.0` returned `tag`; tagger `Madhavamurali`, date `2026-12-22`.
 - Created lightweight tag `v0.9.0` on `015faea` (G05 endpoint). `git cat-file -t v0.9.0` returned `commit`, and `v0.9.0^{commit}` resolved to `015faea`.
@@ -20,9 +17,8 @@ See `checks.txt` — tag list and object types, tag targets, annotated tagger/da
 None reported. First verifier run (before creating tags) failed Objectives 1–5 as expected on the broken state; saved in `output/verify-2026-12-22.txt`.
 
 ## Verify
-`./verify_lab.sh ~/labex-work/Git  ->  output/verify-2026-12-22.txt`
+Raw output: `output/verify-2026-12-22.txt`
 Raw check output: `output/checks-2026-12-22.txt`
-Result: 9 pass, 0 fail.
 
 ## Interview answers
 1. A lightweight tag is a ref storing a commit hash directly (`cat-file -t` → `commit`); an annotated tag is a ref to a tag object that stores the target commit plus tagger, date, and message (`cat-file -t` → `tag`).

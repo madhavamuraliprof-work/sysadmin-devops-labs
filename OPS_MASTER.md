@@ -3,7 +3,7 @@
 ## 1. RESUME HERE (Update these 6 lines after every session)
 - **Last Updated:** 2026-12-25
 - **Priority Gate:** Clear BTech CSE Exam on **Jan 7, 2027** (0 active backlogs). Max light study/lab until Jan 7; full sprint Jan 8 – Feb 2.
-- **Current Lab:** `L11` — Search logs for errors (In Progress: Rocky `~/labex-work/L11/` has `app.log`; needs fresh `2026-12-25` recording, `verify_lab.sh`, 3 Qs, solo redo, commit).
+- **Current Lab:** `L11` — Search logs for errors (In Progress: Rocky `~/labex-work/L11/` has `app.log`; needs fresh `2026-12-25` recording, 3 Qs, solo redo, commit).
 - **Completed Count:** `10 / 36` (`G01–G07`, `L01`, `L02`, `L07` verified & redone alone).
 - **Weak Areas to Drill:** (1) Command spacing/flags (`df -h`, `rpm -V` — check `man`/`--help` first), (2) Case sensitivity (`Tab` complete paths like `L11`), (3) `grep -iEn` flags, (4) Clean `git status` before starting next lab.
 - **Next Exact Command:** `ssh rocky@192.168.116.133` -> `script ~/L11-logs-2026-12-25.txt` -> `cd ~/labex-work/L11`
@@ -31,6 +31,7 @@
    - (3) Trainee confirms **solo redo** without notes.
 4. **End of Every Lab:** Give the trainee (a) the updated 6-line `RESUME HERE` block, (b) 1 short runbook line (`symptom -> command -> fix`), and (c) plain `git add / commit / push` commands.
 5. **Scope Guard:** Do NOT add Docker, Kubernetes, Terraform, or CI/CD until all 36 core labs below are done.
+6. **Zero-Script Proof Rule:** Never generate verify.sh or checks.txt. Every lab has only README.md + output/ (clean copy-pasted terminal output and/or screenshots from the trainee's own run). Only real commands executed by the trainee go into the repo.
 
 ---
 

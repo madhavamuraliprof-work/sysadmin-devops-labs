@@ -18,7 +18,7 @@ Add an entry only after the drill is completed.
 
 ### G05 Reverted and amended the wrong commit
 - Date: 2026-12-22
-- Symptom: `verify_lab.sh` showed 3 commits since `cc94e78`, `HEAD: files=[incident-notes.md] +0`, and `missing: new journalctl line`.
+- Symptom: the earlier check output showed 3 commits since `cc94e78`, `HEAD: files=[incident-notes.md] +0`, and `missing: new journalctl line`.
 - Impact: The new log-check line was deleted from `incident-notes.md` and the commit count was wrong for the amend objective.
 - Timeline: Made two atomic commits (`a4d5e9d`, `42905da`); reverted `42905da` (`c8ab6c4`) and amended the revert (`e59a4eb`); verify failed; soft-reset to `42905da`; `git status --short` still showed `M incident-notes.md` and the line was gone on disk.
 - Root cause: Used `revert` + `amend` on the new commit at `HEAD` instead of amending only the message of the logs commit; the soft-reset then left the revert's deletion in the working tree.

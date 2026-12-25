@@ -11,9 +11,6 @@ Welcome to Northstar Logistics. Your manager wants a personal ops notebook in ve
 - Create a notebook file with initial content and record it in Git history.
 - Leave the repository in a clean state with at least one commit on a branch.
 
-## Checks written before verification
-See `checks.txt` — read-only checks run against `~/labex-work/Git`.
-
 ## What I did
 - Redid the lab in `~/labex-work/Git`.
 - Created a Git repo there.
@@ -32,7 +29,7 @@ On the first attempt (`~/labex-work/Task:1`), the local Git identity was missing
 2. Check `git status`, `git log --oneline`, and `git log --pretty=fuller`.
 
 ## Verify
-`./verify_lab.sh ~/labex-work/Git  ->  output/verify-script-2026-12-19.txt` (4 pass, 0 fail).
+Raw output: `output/verify-script-2026-12-19.txt`.
 
 ## Interview answers
 1. Working folder = files I edit now. Staging area = files I picked for the next save. Commit = a saved snapshot in the local Git history.

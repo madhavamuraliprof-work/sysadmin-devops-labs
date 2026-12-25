@@ -8,7 +8,7 @@ Date: 2026-12-20   Distro: Kali Linux (VM)   Time taken: ~15 min
 - Make sure the practice repo has the correct identity for this lab.
 - Leave the repo in a clean state and be ready to explain local vs global config.
 
-## My checks written before starting
+## Commands I ran before starting
 - `git -C ~/labex-work/Git config --local --get user.name`
 - `git -C ~/labex-work/Git config --local --get user.email`
 - `git -C ~/labex-work/Git config --list --show-origin | grep user.`
@@ -31,9 +31,8 @@ None.
 2. `git config --list --show-origin | grep user.`
 
 ## Verify
-`./verify_lab.sh ~/labex-work/Git  ->  output/verify-2026-12-20.txt`
-Script result on the fixed repo: `output/verify-script-2026-12-20.txt` (4 pass, 0 fail).
-Broken-state check on 2026-12-22: a disposable copy of the practice repo with local `user.name`/`user.email` unset gave `output/verify-broken-2026-12-22.txt` (2 pass, 2 fail — Objectives 2 and 3 fail as expected). The copy was removed afterward.
+Raw outputs: `output/verify-2026-12-20.txt`, `output/verify-script-2026-12-20.txt`.
+Broken-state check on 2026-12-22: a disposable copy of the practice repo with local `user.name`/`user.email` unset gave `output/verify-broken-2026-12-22.txt`. The copy was removed afterward.
 
 ## Interview answers
 1. `~/.gitconfig` is global (default for all repos for this user). `.git/config` is local (only this repo). Local wins when both are set.

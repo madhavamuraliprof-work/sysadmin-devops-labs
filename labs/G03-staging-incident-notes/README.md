@@ -8,9 +8,6 @@ Date: 2026-12-21   Distro: Kali Linux (VM)   Time taken: in progress
 - Recover from a bad stage or an unwanted edit without losing the correct version.
 - Leave `incident-notes.md` staged, `scratch.txt` untracked, and make no new commit.
 
-## Checks written before starting
-See `checks.txt` — status, staged/unstaged diffs, log, and file contents.
-
 ## What has actually happened so far (observed 2026-12-21)
 - Both files exist in `~/labex-work/Git`: `incident-notes.md`, `scratch.txt`.
 - `incident-notes.md` contains a real note (timestamp + nginx restart/log check + uptime command), not placeholder text.
@@ -28,9 +25,8 @@ None reported.
 - All 7 verifier objectives pass
 
 ## Verify
-`./verify_lab.sh ~/labex-work/Git  ->  output/verify-script-2026-12-21.txt`
+Raw output: `output/verify-script-2026-12-21.txt`
 Raw check output: `output/verify-2026-12-21.txt`
-Result: 7 pass, 0 fail.
 
 ## Interview answers
 1. `A  incident-notes.md` means the file is staged (added) and will go into the next commit. `?? scratch.txt` means it is untracked and is not included in a commit.

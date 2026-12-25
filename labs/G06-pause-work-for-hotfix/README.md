@@ -7,9 +7,6 @@ Date: 2026-12-22   Distro: Kali Linux (VM)
 - Prove the unfinished line stayed out of the hotfix commit and came back afterward.
 - Keep `scratch.txt` untracked and leave no staged changes.
 
-## Checks written before verification
-See `checks.txt` — hotfix commit contents, paused line kept out of `HEAD`, restored line on disk, stash list, unmerged index entries, and working tree state.
-
 ## What actually happened (observed 2026-12-22)
 - Earlier attempts left extra `test1`/`test2` commits and a stash conflict; reset back to `015faea` (G05 endpoint) for a clean run.
 - Added the `df -h` line to `incident-notes.md` as paused work and stashed it; tracked tree was clean apart from `?? scratch.txt`.
@@ -23,9 +20,8 @@ See `checks.txt` — hotfix commit contents, paused line kept out of `HEAD`, res
 - Fixed by keeping both lines, deleting the marker lines, and staging the file; `git stash list` was empty after pop.
 
 ## Verify
-`./verify_lab.sh ~/labex-work/Git  ->  output/verify-2026-12-22.txt`
+Raw output: `output/verify-2026-12-22.txt`
 Raw check output: `output/checks-2026-12-22.txt`
-Result: 10 pass, 0 fail (earlier failed runs are kept in the same dated file).
 
 ## Interview answers
 1. The `df -h` edit was unfinished work and the hotfix was needed immediately, so committing `incident-notes.md` as-is would have leaked the unfinished line into the urgent commit. Stashing parks it while the tree is cleaned back to `HEAD`.

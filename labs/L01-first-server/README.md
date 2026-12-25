@@ -8,9 +8,6 @@ Date: 2026-12-23   Distro: Rocky Linux 9.9 (Blue Onyx) VM @ 192.168.116.133   Ho
 - Use built-in help instead of guessing flags, and read a real error message.
 - Note read-only RHEL/RHCSA facts (RPM tools, SELinux mode) without changing the system or using sudo.
 
-## Checks written before verification
-See `checks.txt` — live read-only checks over SSH, plus the trainee's dated `script` recordings and the G07 Git state guard.
-
 ## What actually happened (observed 2026-12-23)
 - Trainee recorded their own SSH terminal (`pts/0`) with `script` in two dated captures:
   - `output/orientation-2026-12-23.txt` (main session, 21:53 IST, 103 KB)
@@ -25,9 +22,7 @@ See `checks.txt` — live read-only checks over SSH, plus the trainee's dated `s
 Nothing on the server broke. Real errors were typos (`df-h`, `du-h`, `rpm =v`) and polkit `Authorization failed` on `firewall-cmd --state` as unprivileged `rocky` — both read as expected, no sudo used. Broken-state verifier run before the trainee's recording: `2 pass, 7 fail` (`output/verify-broken-2026-12-23.txt`); first attempt `6 pass, 3 fail`; second attempt `8 pass, 1 fail` (missing SELinux mode); all saved raw in `output/verify-2026-12-23.txt`.
 
 ## Verify
-`./verify_lab.sh  ->  output/verify-2026-12-23.txt`
-Raw check output: `output/checks-2026-12-23.txt`; trainee's recordings: `output/orientation-2026-12-23.txt`, `output/orientation-selinux-2026-12-23.txt`.
-Result: 9 pass, 0 fail (from the trainee's own recorded sessions).
+Raw output: `output/verify-2026-12-23.txt`; trainee's recordings: `output/orientation-2026-12-23.txt`, `output/orientation-selinux-2026-12-23.txt`.
 
 ## Interview answers
 1. `~` means home, `$` means normal user; `[rocky@localhost ~]$` shows user@host and the current folder, while root's prompt ends in `#`.
