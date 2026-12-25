@@ -17,6 +17,7 @@
   - **Prod Lab VM:** Rocky Linux 9.9 (`rocky@192.168.116.133`, `~/labex-work/`, SELinux `Enforcing`).
   - **Control / Git Node:** Kali Linux (`/home/kali/labex-work/sysadmin-devops-labs/`).
 - **Workflow:** No agentic CLI. Trainee runs all commands manually via SSH/Git and copy-pastes real terminal output to AI.
+- **Editing:** Use `vim` for config edits in every lab (`nano` as fallback).
 
 ---
 
@@ -48,13 +49,13 @@
 - [ ] **12a (`R16`):** SELinux web root (`ls -Z`, `semanage fcontext`, `restorecon`).
 - [ ] **13 (`L16`):** User onboarding (`useradd`, `chage`, `/etc/skel`, SSH prep).
 - [ ] **14 (`L18`):** Least-privilege `sudo` (`visudo`, `/etc/sudoers.d/`).
-- [ ] **15 (`L22`):** Service recovery (`systemctl` status/enable/restart/overrides).
+- [ ] **15 (`L22`):** Service recovery (`systemctl` status/enable/restart/overrides; write one simple systemd unit).
 - [ ] **16 (`L23`):** Crash triage (`journalctl -xeu`, exit codes, config syntax).
 - [ ] **17 (`L19`):** Process & I/O inspection (`ps aux`, `top`, `vmstat`, `iostat`).
 - [ ] **18 (`L20`):** Process signals (`SIGTERM 15` vs `SIGKILL 9`, zombie cleanup).
 - [ ] **19 (`L24`):** Disk full alert (`df`, `du`, `lsblk`, `lsof +L1`) -> **`RCA-01`**.
 - [ ] **19a (`L28`):** Backup & restore (`tar`, `rsync`, test the restore).
-- [ ] **19b (`R25`):** Failed mount rescue (`/etc/fstab`, `blkid`, `mount -a`, LVM basics).
+- [ ] **19b (`R25`):** Failed mount rescue (`/etc/fstab`, `blkid`, `mount -a`, LVM basics; practise getting into emergency mode).
 - [ ] **20 (`N01`):** NOC networking basics (subnetting, ARP, routing, DHCP, 3-way handshake).
 - [ ] **21 (`L25`):** Network identity (`ip a`, `ip r`, `ss -tulpn`).
 - [ ] **22 (`L41`):** Connectivity triage (`ping`, `traceroute`, `curl -v`, `tcpdump`) -> **`RCA-02`**.
@@ -68,7 +69,7 @@
 - [ ] **27 (`S03`):** Nginx reverse proxy (`502` vs `504`, SELinux `httpd_can_network_connect`) -> **`RCA-03`**.
 - [ ] **28 (`L26`):** SSH hardening (`sshd_config`, keys, `fail2ban`, `semanage port`).
 - [ ] **29 (`L27`):** Scheduled jobs (`cron`, `systemd-timers`, `PATH` fix).
-- [ ] **30 (`L31`):** Bash ops script (`#!/usr/bin/env bash`, exit codes, args).
+- [ ] **30 (`L31`):** Bash ops script (`#!/usr/bin/env bash`, exit codes, args, `if`, `for`, `bash -x`).
 - [ ] **31 (`L36`):** Safe Bash (`set -euo pipefail`, `trap`, lockfile).
 - [ ] **32 (`L37`):** System monitor script (Bash/Python health report).
 - [ ] **33 (`L21`):** Package management (`dnf history undo`, `rpm -V`).
