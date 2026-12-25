@@ -1,0 +1,47 @@
+Script started on 2026-12-25 12:33:19+05:30 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="136" LINES="32"]
+]0;rocky@localhost:~[?2004h[rocky@localhost ~]$ [7mcd ~/labex-work/L11[27mcd ~/labex-work/L11
+[?2004l]0;rocky@localhost:~/labex-work/L11[?2004h[rocky@localhost L11]$ ^[[200~ls -la~[K[K[K[K[K[K[K[K[K[K[K[K[K[7mls -la[27mls -la
+[?2004ltotal 8
+drwxr-xr-x. 2 rocky rocky  39 Dec 25 00:08 [0m[01;34m.[0m
+drwxr-xr-x. 5 rocky rocky 107 Dec 24 22:18 [01;34m..[0m
+-rw-r--r--. 1 rocky rocky 784 Dec 24 21:11 app.log
+-rw-r--r--. 1 rocky rocky 362 Dec 25 00:08 errors.txt
+]0;rocky@localhost:~/labex-work/L11[?2004h[rocky@localhost L11]$ [7mhead -n 10 app.log[27m
+[7mgrep -iEn "error|critical" app.log[27m
+[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Chead -n 10 app.log
+grep -iEn "error|critical" app.log
+[A
+[?2004l2026-12-24 08:10:01 INFO  web-01 Started northstar-portal v2.4
+2026-12-24 08:12:14 INFO  web-01 Listening on 0.0.0.0:8080
+2026-12-24 08:15:22 WARN  web-01 Slow upstream response 3120ms from 10.0.0.14
+2026-12-24 08:16:03 ERROR web-01 Upstream timeout connecting to 10.0.0.14:5432
+2026-12-24 08:16:04 ERROR web-01 Request failed: GET /orders returned 500
+2026-12-24 08:17:45 INFO  web-01 Health check ok
+2026-12-24 08:19:10 warn  web-01 Retrying database connection
+2026-12-24 08:19:11 error web-01 Database connection refused
+2026-12-24 08:21:30 CRITICAL web-01 Database pool exhausted
+2026-12-24 08:23:02 INFO  web-01 Background job completed
+[32m[K4[m[K[36m[K:[m[K2026-12-24 08:16:03 [01;31m[KERROR[m[K web-01 Upstream timeout connecting to 10.0.0.14:5432
+[32m[K5[m[K[36m[K:[m[K2026-12-24 08:16:04 [01;31m[KERROR[m[K web-01 Request failed: GET /orders returned 500
+[32m[K8[m[K[36m[K:[m[K2026-12-24 08:19:11 [01;31m[Kerror[m[K web-01 Database connection refused
+[32m[K9[m[K[36m[K:[m[K2026-12-24 08:21:30 [01;31m[KCRITICAL[m[K web-01 Database pool exhausted
+[32m[K11[m[K[36m[K:[m[K2026-12-24 08:24:55 [01;31m[KERROR[m[K web-01 Request failed: POST /checkout returned 500
+]0;rocky@localhost:~/labex-work/L11[?2004h[rocky@localhost L11]$ [7mgrep -iEc "error|critical" app.log[27m
+[7mgrep -iEn "error|critical" app.log > errors-summary.txt[27m
+[7mawk '{print $3}' errors-summary.txt | sort | uniq -c[27m
+[A[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgrep -iEc "error|critical" app.log
+grep -iEn "error|critical" app.log > errors-summary.txt
+awk '{print $3}' errors-summary.txt | sort | uniq -c
+[A
+[?2004l5
+      1 CRITICAL
+      1 error
+      3 ERROR
+]0;rocky@localhost:~/labex-work/L11[?2004h[rocky@localhost L11]$ V[K[7mexit[27m
+[7mtail -n 15 ~/L11-logs-2026-12-25.txt[27m
+[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cexit
+tail -n 15 ~/L11-logs-2026-12-25.txt
+[A
+[?2004lexit
+
+Script done on 2026-12-25 12:35:07+05:30 [COMMAND_EXIT_CODE="0"]
