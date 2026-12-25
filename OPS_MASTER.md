@@ -3,10 +3,10 @@
 ## 1. RESUME HERE (Update these 6 lines after every session)
 - **Last Updated:** 2026-12-25
 - **Priority Gate:** Clear BTech CSE Exam on **Jan 7, 2027** (0 active backlogs). Max light study/lab until Jan 7; full sprint Jan 8 – Feb 2.
-- **Current Lab:** `L11` — Search logs for errors (In Progress: Rocky `~/labex-work/L11/` has `app.log`; needs fresh `2026-12-25` recording, 3 Qs, solo redo, commit).
-- **Completed Count:** `10 / 36` (`G01–G07`, `L01`, `L02`, `L07` verified & redone alone).
-- **Weak Areas to Drill:** (1) Command spacing/flags (`df -h`, `rpm -V` — check `man`/`--help` first), (2) Case sensitivity (`Tab` complete paths like `L11`), (3) `grep -iEn` flags, (4) Clean `git status` before starting next lab.
-- **Next Exact Command:** `ssh rocky@192.168.116.133` -> `script ~/L11-logs-2026-12-25.txt` -> `cd ~/labex-work/L11`
+- **Current Lab:** `L08` — File ownership (`chown`, `chgrp`, SGID `2750`) — fix broken `nginx` web root.
+- **Completed Count:** `11 / 36` (`G01–G07`, `L01`, `L02`, `L07`, `L11` verified & redone alone).
+- **Weak Areas to Drill:** (1) Command spacing/flags (`df -h`, `rpm -V` — check `man`/`--help` first), (2) Case sensitivity (`Tab` complete paths), (3) `grep -iEn` + `| tail -n 20` on large logs, (4) Clean `git status` before starting next lab.
+- **Next Exact Command:** `ssh rocky@192.168.116.133` -> `script ~/L08-ownership-2026-12-25.txt` -> `mkdir -p ~/labex-work/L08 && cd ~/labex-work/L08`
 
 ---
 
@@ -42,7 +42,7 @@
 - [x] `L01` Server orientation (`id`, `uname`, `os-release`, `getenforce`) | `L02` Navigation (`pwd`, `ls -a`, relative/absolute) | `L07` Permissions (`chmod 400/744`, least privilege).
 
 ### Phase 2: NOC Core & Triage — [Finish to START APPLYING]
-- [~] **11 (`L11`):** Log search (`grep -iEn`, `wc -l`, `awk`) — extract errors & counts cleanly.
+- [x] **11 (`L11`):** Log search (`grep -iEn`, `wc -l`, `awk`) — extract errors & counts cleanly.
 - [ ] **12 (`L08`):** File ownership (`chown`, `chgrp`, SGID `2750`) — fix broken `nginx` web root.
 - [ ] **13 (`L16`):** User onboarding (`useradd`, `chage`, `/etc/skel`, SSH prep).
 - [ ] **14 (`L18`):** Least-privilege `sudo` (`visudo`, `/etc/sudoers.d/`).
@@ -79,4 +79,4 @@
 - **G06:** `git stash pop` `UU` conflict -> Kept both lines, removed markers, `git add`.
 - **L01:** `df-h` / `rpm =v` typos + `firewall-cmd` non-root polkit denial (expected).
 - **L07:** Intentional `Permission denied` fixed via `chmod u+r` (400) / `chmod u+x` (744).
-- **L11 (in progress):** `cd l11` case error; `grep error` missed `ERROR`/`CRITICAL` -> use `grep -iEn`.
+- **L11:** `cd l11` case error; `grep error` missed `ERROR`/`CRITICAL` -> use `grep -iEn`.
