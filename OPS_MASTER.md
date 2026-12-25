@@ -4,7 +4,7 @@
 - **Last Updated:** 2026-12-25
 - **Priority Gate:** Clear BTech CSE Exam on **Jan 7, 2027** (0 active backlogs). Max light study/lab until Jan 7; full sprint Jan 8 – Feb 2.
 - **Current Lab:** `L08` — File ownership (`chown`, `chgrp`, SGID `2750`) — fix broken `nginx` web root.
-- **Completed Count:** `11 / 39` (`G01–G07`, `L01`, `L02`, `L07`, `L11` verified & redone alone).
+- **Completed Count:** `11 / 40` (`G01–G07`, `L01`, `L02`, `L07`, `L11` verified & redone alone).
 - **Weak Areas to Drill:** (1) Command spacing/flags (`df -h`, `rpm -V` — check `man`/`--help` first), (2) Case sensitivity (`Tab` complete paths), (3) `grep -iEn` + `| tail -n 20` on large logs, (4) Clean `git status` before starting next lab.
 - **Next Exact Command:** `ssh rocky@192.168.116.133` -> `script ~/L08-ownership-2026-12-25.txt` -> `mkdir -p ~/labex-work/L08 && cd ~/labex-work/L08`
 
@@ -30,7 +30,7 @@
    - (2) Trainee answers **3 interview questions** from memory,
    - (3) Trainee confirms **solo redo** without notes.
 4. **End of Every Lab:** Give the trainee (a) the updated 6-line `RESUME HERE` block, (b) 1 short runbook line (`symptom -> command -> fix`), and (c) plain `git add / commit / push` commands.
-5. **Scope Guard:** Do NOT add Docker, Kubernetes, Terraform, or CI/CD until all 39 core labs below are done.
+5. **Scope Guard:** Do NOT add Docker, Kubernetes, Terraform, or CI/CD until all 40 core labs below are done.
 6. **Zero-Script Proof Rule:** Never generate verify.sh or checks.txt. Every lab has only README.md + output/ (clean copy-pasted terminal output and/or screenshots from the trainee's own run). Only real commands executed by the trainee go into the repo.
 7. **Humanised & Minimal Docs Rule:** Keep all runbook lines, READMEs, and incident/RCA reports short, plain-English, and humanised—no robotic filler, bloated templates, or corporate jargon.
 
@@ -61,6 +61,7 @@
 - [ ] **23 (`J01`):** Zabbix Server + Agent2 setup on Rocky.
 - [ ] **24 (`J02`):** Zabbix triggers, thresholds & `stress-ng` alert test.
 - [ ] **25 (`J03`):** P1–P4 SLAs, escalation & shift handover SOP -> **GATE: Repo Public & START APPLYING (Kochi)**.
+- [ ] **25a:** Web stack basics on Ubuntu (`apt`, Apache, MySQL, self-signed SSL, break and fix).
 
 ### Phase 3: Offer-Closer & Capstone — [While Interviewing]
 - [ ] **26 (`S11`):** DNS triage (`dig +trace`, `/etc/resolv.conf`, `NXDOMAIN` vs `SERVFAIL`).
