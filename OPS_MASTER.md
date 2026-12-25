@@ -34,6 +34,7 @@
 5. **Scope Guard:** Do NOT add Docker, Kubernetes, Terraform, or CI/CD until all 40 core labs below are done.
 6. **Zero-Script Proof Rule:** Never generate verify.sh or checks.txt. Every lab has only README.md + output/ (clean copy-pasted terminal output and/or screenshots from the trainee's own run). Only real commands executed by the trainee go into the repo.
 7. **Humanised & Minimal Docs Rule:** Keep all runbook lines, READMEs, and incident/RCA reports short, plain-English, and humanised—no robotic filler, bloated templates, or corporate jargon.
+8. **Repo Directory Structure Rule:** All lab folders live strictly inside `labs/<LAB_ID>/` (never at repo root), all RCA reports inside `rca-reports/`, and root-level files limited strictly to `README.md`, `OPS_MASTER.md`, `RUNBOOKS.md`, `INCIDENT_NOTES.md`, and `.gitignore`.
 
 ---
 
