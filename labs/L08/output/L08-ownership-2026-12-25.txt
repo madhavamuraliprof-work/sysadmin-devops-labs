@@ -1,0 +1,55 @@
+Script started on 2026-12-25 18:57:28+05:30 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="135" LINES="32"]
+]0;rocky@localhost:~[?2004h[rocky@localhost ~]$ ^[[200~mkdir -p ~/labex-work/L08 && cd ~/labex-work/L08~[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[20Ptail -n 15 ~/L11-logs-2026-12-25.txt[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[7mmkdir -p ~/labex-work/L08 && cd ~/labex-work/L08[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cmkdir -p ~/labex-work/L08 && cd ~/labex-work/L08
+[?2004l]0;rocky@localhost:~/labex-work/L08[?2004h[rocky@localhost L08]$ ls
+[?2004l]0;rocky@localhost:~/labex-work/L08[?2004h[rocky@localhost L08]$ ls
+[?2004l]0;rocky@localhost:~/labex-work/L08[?2004h[rocky@localhost L08]$ [7msudo dnf install -y nginx[27m
+[7msudo groupadd -f webdevs[27m
+[7msudo usermod -aG webdevs rocky[27m
+[7msudo mkdir -p /var/www/northstar-status[27m
+[7mecho "<h1>Northstar Logistics - Status OK</h1>" | sudo tee /var/www/northstar-status/index.html > /dev/null[27m
+[7msudo chown -R root:root /var/www/northstar-status[27m
+[7msudo chmod 700 /var/www/northstar-status[27m
+[7msudo chmod 600 /var/www/northstar-status/index.html[27m
+[A[A[A[A[A[A[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo dnf install -y nginx
+sudo groupadd -f webdevs
+sudo usermod -aG webdevs rocky
+sudo mkdir -p /var/www/northstar-status
+echo "<h1>Northstar Logistics - Status OK</h1>" | sudo tee /var/www/northstar-status/index.html > /dev/null
+sudo chown -R root:root /var/www/northstar-status
+sudo chmod 700 /var/www/northstar-status
+sudo chmod 600 /var/www/northstar-status/index.html
+[A
+[?2004l[sudo] password for rocky: 
+Rocky Linux 9 - BaseOS                               [===                                            ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - BaseOS                               [===                                            ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - BaseOS                               [   ===                                         ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - BaseOS                               [      ===                                      ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - BaseOS                               [         ===                                   ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - BaseOS                               [            ===                                ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - BaseOS                               [               ===                             ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - BaseOS                               [                  ===                          ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - BaseOS                               [                     ===                       ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - BaseOS                               [                        ===                    ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - BaseOS                               [                           ===                 ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - BaseOS                                                                                 931  B/s | 4.3 kB     00:04    
+Rocky Linux 9 - AppStream                            [                              ===              ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - AppStream                            [                                 ===           ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - AppStream                            [                                    ===        ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - AppStream                            [                                       ===     ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - AppStream                            [                                          ===  ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - AppStream                        54% [=========================-                     ] 8.5 kB/s | 2.6 kB     00:00 ETARocky Linux 9 - AppStream                                                                              2.3 kB/s | 4.8 kB     00:02    
+Rocky Linux 9 - Extras                               [===                                            ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - Extras                               [===                                            ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - Extras                               [   ===                                         ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - Extras                               [      ===                                      ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - Extras                               [         ===                                   ] ---  B/s |   0  B     --:-- ETARocky Linux 9 - Extras                                                                                 1.8 kB/s | 3.1 kB     00:01    
+Package nginx-2:1.20.1-32.el9_9.2.rocky.0.1.x86_64 is already installed.
+Dependencies resolved.
+Nothing to do.
+Complete!
+]0;rocky@localhost:~/labex-work/L08[?2004h[rocky@localhost L08]$ [7mls -ld /var/www/northstar-status /var/www/northstar-status/index.html[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls -ld /var/www/northstar-status /var/www/northstar-status/index.html
+[?2004lls: cannot access '/var/www/northstar-status/index.html': Permission denied
+drwx------. 2 root root 24 Dec 25 18:58 [0m[01;34m/var/www/northstar-status[0m
+]0;rocky@localhost:~/labex-work/L08[?2004h[rocky@localhost L08]$ [7mnamei -l /var/www/northstar-status/index.html[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cnamei -l /var/www/northstar-status/index.html
+[?2004lf: /var/www/northstar-status/index.html
+dr-xr-xr-x root root /
+drwxr-xr-x root root var
+drwxr-xr-x root root www
+drwx------ root root northstar-status
+                     index.html - Permission denied
+]0;rocky@localhost:~/labex-work/L08[?2004h[rocky@localhost L08]$ [7msudo chown -R nginx /var/www/northstar-status[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo chown -R nginx /var/www/northstar-status
+[?2004l]0;rocky@localhost:~/labex-work/L08[?2004h[rocky@localhost L08]$ [7msudo chgrp -R webdevs /var/www/northstar-status[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo chgrp -R webdevs /var/www/northstar-status
+[?2004l]0;rocky@localhost:~/labex-work/L08[?2004h[rocky@localhost L08]$ [7msudo chmod 2750 /var/www/northstar-status[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo chmod 2750 /var/www/northstar-status
+[A
+[?2004l]0;rocky@localhost:~/labex-work/L08[?2004h[rocky@localhost L08]$ [7msudo chmod 640 /var/www/northstar-status/index.html[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo chmod 640 /var/www/northstar-status/index.html
+[A
+[?2004l]0;rocky@localhost:~/labex-work/L08[?2004h[rocky@localhost L08]$ [7mls -ld /var/www/northstar-status[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls -ld /var/www/northstar-status
+[?2004ldrwxr-s---. 2 nginx webdevs 24 Dec 25 18:58 [0m[01;34m/var/www/northstar-status[0m
+]0;rocky@localhost:~/labex-work/L08[?2004h[rocky@localhost L08]$ [7msudo ls -l /var/www/northstar-status/index.html[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo ls -l /var/www/northstar-status/index.html
+[?2004l[sudo] password for rocky: 
+Sorry, try again.
+[sudo] password for rocky: 
+-rw-r-----. 1 nginx webdevs 41 Dec 25 18:58 /var/www/northstar-status/index.html
+]0;rocky@localhost:~/labex-work/L08[?2004h[rocky@localhost L08]$ [7msudo touch /var/www/northstar-status/test-deploy.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[

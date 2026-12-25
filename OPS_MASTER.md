@@ -3,10 +3,10 @@
 ## 1. RESUME HERE (Update these 6 lines after every session)
 - **Last Updated:** 2026-12-25
 - **Priority Gate:** Clear BTech CSE Exam on **Jan 7, 2027** (0 active backlogs). Max light study/lab until Jan 7; full sprint Jan 8 – Feb 2.
-- **Current Lab:** `L08` — File ownership (`chown`, `chgrp`, SGID `2750`) — fix broken `nginx` web root.
-- **Completed Count:** `11 / 40` (`G01–G07`, `L01`, `L02`, `L07`, `L11` verified & redone alone).
-- **Weak Areas to Drill:** (1) Command spacing/flags (`df -h`, `rpm -V` — check `man`/`--help` first), (2) Case sensitivity (`Tab` complete paths), (3) `grep -iEn` + `| tail -n 20` on large logs, (4) Clean `git status` before starting next lab.
-- **Next Exact Command:** `ssh rocky@192.168.116.133` -> `script ~/L08-ownership-2026-12-25.txt` -> `mkdir -p ~/labex-work/L08 && cd ~/labex-work/L08`
+- **Current Lab:** `12a (R16)` — SELinux web root (`getenforce`, `ls -Z`, `semanage fcontext`, `restorecon`).
+- **Completed Count:** `12 / 40` (`G01–G07`, `L01`, `L02`, `L07`, `L11`, `L08` verified & redone alone).
+- **Weak Areas to Drill:** (1) Command spacing/flags (`df -h`, `rpm -V` — check `man`/`--help` first), (2) Case sensitivity (`Tab` complete paths), (3) `grep -iEn` + `| tail -n 20` on large logs, (4) SGID (`2xxx` inherits group, not `rwx`; capital `S` = missing `x`).
+- **Next Exact Command:** `ssh rocky@192.168.116.133` -> `script ~/R16-selinux-webroot-2026-12-25.txt` -> `mkdir -p ~/labex-work/R16 && cd ~/labex-work/R16`
 
 ---
 
@@ -22,9 +22,11 @@
 ---
 
 ## 3. INSTRUCTIONS FOR ANY AI MENTOR READING THIS
-1. **Teaching Style:** Teach **1 lab at a time** in **LabEx Guided Lab style**:
-   - Short Northstar Logistics ticket intro -> Step-by-step tasks -> Exact commands & clearly labeled *Example output* -> Key things to remember.
-   - Give hints only if asked (one short hint at a time).
+1. **Teaching Style (Tools-First Continuous Story):** Teach **1 lab at a time** as an engaging, continuous multi-day story at **Northstar Logistics** in this exact order:
+   - (a) **Toolkit Briefing:** Introduce the exact commands/tools for the lab and explain what each one does in plain English *before* presenting the problem.
+   - (b) **Incident & Continuity Hook:** Link explicitly to yesterday's lab + present a realistic Slack/Jira ticket requiring those tools.
+   - (c) **Guided Micro-Steps:** Break into `Tasks -> Requirements -> Example Output -> Why It Matters` (give hints only if asked, one short hint at a time).
+   - (d) **Summary & Cliffhanger:** Recap tools mastered and preview tomorrow's mission.
 2. **Honesty & True-Events Rule:** Never fabricate command output, errors, or RCAs. Only grade/log real output pasted by the user. If nothing broke on the host, log `RCA: None (clean run)`.
 3. **3-Gate Completion Rule:** A lab is `[x]` ONLY after:
    - (1) Real verification output passes,
@@ -34,12 +36,7 @@
 5. **Scope Guard:** Do NOT add Docker, Kubernetes, Terraform, or CI/CD until all 40 core labs below are done.
 6. **Zero-Script Proof Rule:** Never generate verify.sh or checks.txt. Every lab has only README.md + output/ (clean copy-pasted terminal output and/or screenshots from the trainee's own run). Only real commands executed by the trainee go into the repo.
 7. **Humanised & Minimal Docs Rule:** Keep all runbook lines, READMEs, and incident/RCA reports short, plain-English, and humanised—no robotic filler, bloated templates, or corporate jargon.
-8. **Repo Directory Structure Rule:** All lab folders live strictly inside `labs/<LAB_ID>/` (never at repo root), all RCA reports inside `rca-reports/`, and root-level files limited strictly to `README.md`, `OPS_MASTER.md`, `RUNBOOKS.md`, `INCIDENT_NOTES.md`, and `.gitignore`.
-9. **Tools-First Continuous Story Rule:** Frame every lab as a continuous multi-day story at **Northstar Logistics** in this exact order:
-   1. **Toolkit Briefing:** Introduce the specific commands/tools for the lab and what each one does in plain English *before* giving the problem.
-   2. **Incident & Continuity Hook:** Link to yesterday's lab + realistic Slack/Jira ticket requiring those tools.
-   3. **Guided Micro-Steps:** Break into `Tasks -> Requirements -> Example Output -> Why It Matters` (hints only if asked).
-   4. **Summary & Cliffhanger:** Recap tools mastered and preview tomorrow's mission.
+8. **Repo Directory Structure Rule:** Enforce clean repo layout on every commit: all lab folders MUST live strictly inside `labs/<LAB_ID>/` (never at repo root), all RCA reports inside `rca-reports/`, and root-level files limited strictly to `README.md`, `OPS_MASTER.md`, `RUNBOOKS.md`, `INCIDENT_NOTES.md`, and `.gitignore`.
 
 ---
 
@@ -51,7 +48,7 @@
 
 ### Phase 2: NOC Core & Triage — [Finish to START APPLYING]
 - [x] **11 (`L11`):** Log search (`grep -iEn`, `wc -l`, `awk`) — extract errors & counts cleanly.
-- [ ] **12 (`L08`):** File ownership (`chown`, `chgrp`, SGID `2750`) — fix broken `nginx` web root.
+- [x] **12 (`L08`):** File ownership (`chown`, `chgrp`, SGID `2750`) — fix broken `nginx` web root.
 - [ ] **12a (`R16`):** SELinux web root (`ls -Z`, `semanage fcontext`, `restorecon`).
 - [ ] **13 (`L16`):** User onboarding (`useradd`, `chage`, `/etc/skel`, SSH prep).
 - [ ] **14 (`L18`):** Least-privilege `sudo` (`visudo`, `/etc/sudoers.d/`).
@@ -92,3 +89,4 @@
 - **L01:** Typed `df-h` and `rpm =v`; `firewall-cmd` denied non-root user -> Fixed flag spacing; polkit denial was expected.
 - **L07:** Hit `Permission denied` on locked files -> Restored least-privilege access (`chmod 400` read-only, `chmod 744` script).
 - **L11:** Plain `grep "error"` missed uppercase `ERROR`/`CRITICAL` -> Used `grep -iEn "error|critical" app.log` + `awk` count. *(RCA: None — clean run)*
+- **L08:** Nginx 403 & shared deploy files owned by creator's personal group -> `namei -l /var/www/northstar-status/index.html` -> `sudo chown -R nginx:webdevs /var/www/northstar-status && sudo chmod 2750 /var/www/northstar-status && sudo chmod 640 /var/www/northstar-status/index.html`. *(RCA: None — clean run)*

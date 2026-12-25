@@ -47,6 +47,12 @@ Add an entry only after you completed the lab and can repeat it without help.
 - Verify: the corrected command runs cleanly as `rocky`, `getenforce`/`dnf`/`rpm` respond, verifier `[PASS]`
 - Source lab: L01
 
+### Nginx 403 on a new web root (L08)
+- Check: `namei -l /var/www/northstar-status/index.html` -> `drwx------ root root northstar-status` blocked nginx.
+- Fix: `sudo chown -R nginx:webdevs /var/www/northstar-status && sudo chmod 2750 /var/www/northstar-status && sudo chmod 640 /var/www/northstar-status/index.html`.
+- Verify: `ls -ld` shows `drwxr-s--- nginx webdevs`; `sudo ls -l index.html` shows `-rw-r----- nginx webdevs`.
+- Source lab: L08
+
 ## Template
 ### <Symptom / ticket>
 - Check:
