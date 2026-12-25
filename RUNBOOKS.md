@@ -53,6 +53,12 @@ Add an entry only after you completed the lab and can repeat it without help.
 - Verify: `ls -ld` shows `drwxr-s--- nginx webdevs`; `sudo ls -l index.html` shows `-rw-r----- nginx webdevs`.
 - Source lab: L08
 
+### SELinux web root 403 or custom port bind fail (R16)
+- Check: `ls -Zd <dir>` / `sudo semanage fcontext -l -C` -> `var_t` or `user_tmp_t` instead of `httpd_sys_content_t`.
+- Fix: `sudo semanage fcontext -a -t httpd_sys_content_t "<dir>(/.*)?" && sudo restorecon -Rv <dir>`; for custom ports add `sudo semanage port -a -t http_port_t -p tcp <port>`. If `semanage` is missing, install `policycoreutils-python-utils`.
+- Verify: `ls -Zd` shows `httpd_sys_content_t` and `curl -i http://localhost:8080/` returns `HTTP/1.1 200 OK`.
+- Source lab: R16
+
 ## Template
 ### <Symptom / ticket>
 - Check:

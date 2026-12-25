@@ -3,10 +3,10 @@
 ## 1. RESUME HERE (Update these 6 lines after every session)
 - **Last Updated:** 2026-12-25
 - **Priority Gate:** Clear BTech CSE Exam on **Jan 7, 2027** (0 active backlogs). Max light study/lab until Jan 7; full sprint Jan 8 – Feb 2.
-- **Current Lab:** `12a (R16)` — SELinux web root (`getenforce`, `ls -Z`, `semanage fcontext`, `restorecon`).
-- **Completed Count:** `12 / 40` (`G01–G07`, `L01`, `L02`, `L07`, `L11`, `L08` verified & redone alone).
-- **Weak Areas to Drill:** (1) Command spacing/flags (`df -h`, `rpm -V` — check `man`/`--help` first), (2) Case sensitivity (`Tab` complete paths), (3) `grep -iEn` + `| tail -n 20` on large logs, (4) SGID (`2xxx` inherits group, not `rwx`; capital `S` = missing `x`).
-- **Next Exact Command:** `ssh rocky@192.168.116.133` -> `script ~/R16-selinux-webroot-2026-12-25.txt` -> `mkdir -p ~/labex-work/R16 && cd ~/labex-work/R16`
+- **Current Lab:** `12a (R16)` — Round 2 challenge (SELinux label + custom port on a different directory), then `13 (L16)`.
+- **Completed Count:** `12 / 40` (`G01–G07`, `L01`, `L02`, `L07`, `L11`, `L08` verified & redone alone; R16 Round 1 done, gates pending).
+- **Weak Areas to Drill:** (1) Command spacing/flags (`df -h`, `rpm -V` — check `man`/`--help` first), (2) Case sensitivity (`Tab` complete paths), (3) `grep -iEn` + `| tail -n 20` on large logs, (4) SGID (`2xxx` inherits group, not `rwx`; capital `S` = missing `x`), (5) SELinux (`mv` keeps old label; `semanage` needs `policycoreutils-python-utils`).
+- **Next Exact Command:** `ssh rocky@192.168.116.133` -> `script ~/R16-round2-2026-12-25.txt` -> `cd ~/labex-work/R16`
 
 ---
 
@@ -53,7 +53,7 @@
 ### Phase 2: NOC Core & Triage — [Finish to START APPLYING]
 - [x] **11 (`L11`):** Log search (`grep -iEn`, `wc -l`, `awk`) — extract errors & counts cleanly.
 - [x] **12 (`L08`):** File ownership (`chown`, `chgrp`, SGID `2750`) — fix broken `nginx` web root.
-- [ ] **12a (`R16`):** SELinux web root (`ls -Z`, `semanage fcontext`, `restorecon`).
+- [ ] **12a (`R16`):** SELinux web root (`ls -Z`, `semanage fcontext`, `restorecon`) — Round 1 done (real 200 OK), Round 2 + 3-gate pending.
 - [ ] **13 (`L16`):** User onboarding (`useradd`, `chage`, `/etc/skel`, SSH prep).
 - [ ] **14 (`L18`):** Least-privilege `sudo` (`visudo`, `/etc/sudoers.d/`).
 - [ ] **15 (`L22`):** Service recovery (`systemctl` status/enable/restart/overrides; write one simple systemd unit).
@@ -94,3 +94,4 @@
 - **L07:** Hit `Permission denied` on locked files -> Restored least-privilege access (`chmod 400` read-only, `chmod 744` script).
 - **L11:** Plain `grep "error"` missed uppercase `ERROR`/`CRITICAL` -> Used `grep -iEn "error|critical" app.log` + `awk` count. *(RCA: None — clean run)*
 - **L08:** Nginx 403 & shared deploy files owned by creator's personal group -> `namei -l /var/www/northstar-status/index.html` -> `sudo chown -R nginx:webdevs /var/www/northstar-status && sudo chmod 2750 /var/www/northstar-status && sudo chmod 640 /var/www/northstar-status/index.html`. *(RCA: None — clean run)*
+- **R16 (Round 1):** `semanage: command not found` on minimal Rocky 9.9 -> installed `policycoreutils-python-utils`; `mv /tmp/index.html` kept `user_tmp_t` and `/var/www/r16-site` got `var_t`; Nginx failed on port 8081 (not in default `http_port_t`) -> labeled with `semanage fcontext -a -t httpd_sys_content_t` + `restorecon -Rv` and served cleanly on 8080 (`HTTP/1.1 200 OK`). *(RCA: None — clean run)*

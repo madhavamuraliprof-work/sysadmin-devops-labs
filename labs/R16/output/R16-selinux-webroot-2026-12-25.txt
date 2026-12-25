@@ -1,0 +1,1184 @@
+Script started on 2026-12-25 19:42:02+05:30 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="135" LINES="32"]
+]0;rocky@localhost:~[?2004h[rocky@localhost ~]$ [7mmkdir -p ~/labex-work/R16 && cd ~/labex-work/R16[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cmkdir -p ~/labex-work/R16 && cd ~/labex-work/R16
+[?2004l]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ getenforce 
+[?2004lEnforcing
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7msudo mkdir -p /var/www/r16-site[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo mkdir -p /var/www/r16-site
+[?2004l[sudo] password for rocky: 
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7mecho "R16 SELinux Test" > /tmp/index.html[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cecho "R16 SELinux Test" > /tmp/index.html
+[?2004l]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7msudo mv /tmp/index.html /var/www/r16-site/index.html[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo mv /tmp/index.html /var/www/r16-site/index.html
+[?2004l]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7msudo chown -R nginx:nginx /var/www/r16-site[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo chown -R nginx:nginx /var/www/r16-site
+[?2004l]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7mls -Zd /var/www/r16-site /var/www/r16-site/index.html[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls -Zd /var/www/r16-site /var/www/r16-site/index.html
+[?2004l     unconfined_u:object_r:var_t:s0 [0m[01;34m/var/www/r16-site[0m  unconfined_u:object_r:user_tmp_t:s0 /var/www/r16-site/index.html
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7msudo semanage fcontext -a -t httpd_sys_content_t "/var/www/r16-site(/.*)?"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo semanage fcontext -a -t httpd_sys_content_t "/var/www/r16-site(/.*)?"
+[?2004lsudo: semanage: command not found
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7msudo dnf install -y policycoreutils-python-utils[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo dnf install -y policycoreutils-python-utils
+[?2004lLast metadata expiration check: 0:03:39 ago on Fri 25 Dec 2026 07:46:19 PM IST.
+Dependencies resolved.
+=======================================================================================================================================
+ Package                                       Architecture            Version                        Repository                  Size
+=======================================================================================================================================
+Installing:
+ [1m[32mpolicycoreutils-python-utils                 (B[m noarch                  3.6-9.el9                      appstream                   70 k
+Installing dependencies:
+ [1m[32mcheckpolicy                                  (B[m x86_64                  3.6-1.el9                      appstream                  352 k
+ [1m[32mpython3-audit                                (B[m x86_64                  3.1.5-9.el9                    appstream                   82 k
+ [1m[32mpython3-distro                               (B[m noarch                  1.5.0-7.el9                    appstream                   36 k
+ [1m[32mpython3-libselinux                           (B[m x86_64                  3.6-4.el9                      appstream                  186 k
+ [1m[32mpython3-libsemanage                          (B[m x86_64                  3.6-5.el9_6                    appstream                   78 k
+ [1m[32mpython3-policycoreutils                      (B[m noarch                  3.6-9.el9                      appstream                  2.0 M
+ [1m[32mpython3-setools                              (B[m x86_64                  4.4.4-1.el9                    baseos                     551 k
+ [1m[32mpython3-setuptools                           (B[m noarch                  53.0.0-15.el9                  baseos                     831 k
+
+Transaction Summary
+=======================================================================================================================================
+Install  9 Packages
+
+Total download size: 4.2 M
+Installed size: 15 M
+Downloading Packages:
+                                                     [===                                            ] ---  B/s |   0  B     --:-- ETA                                                     [===                                            ] ---  B/s |   0  B     --:-- ETA                                                     [   ===                                         ] ---  B/s |   0  B     --:-- ETA                                                     [      ===                                      ] ---  B/s |   0  B     --:-- ETA                                                     [         ===                                   ] ---  B/s |   0  B     --:-- ETA                                                     [            ===                                ] ---  B/s |   0  B     --:-- ETA                                                     [               ===                             ] ---  B/s |   0  B     --:-- ETA                                                     [                  ===                          ] ---  B/s |   0  B     --:-- ETA(1/9): python3-setools-4.4.4-1.el9.x86_64.rpm     0% [                                               ] ---  B/s |   0  B     --:-- ETA(1-3/9): checkpolicy-3.6-1.el9.x86_64.rpm         1% [-                                              ] 188 kB/s |  59 kB     00:22 ETA(1/9): checkpolicy-3.6-1.el9.x86_64.rpm                                                                707 kB/s | 352 kB     00:00    
+(2-3/9): python3-setools-4.4.4-1.el9.x86_64.rpm   8% [====                                           ] 243 kB/s | 369 kB     00:16 ETA(2/9): policycoreutils-python-utils-3.6-9.el9.noarch.rpm                                               311 kB/s |  70 kB     00:00    
+(3-4/9): python3-setools-4.4.4-1.el9.x86_64.rpm  18% [========-                                      ] 320 kB/s | 812 kB     00:10 ETA(3/9): python3-audit-3.1.5-9.el9.x86_64.rpm                                                            436 kB/s |  82 kB     00:00    
+(4-5/9): python3-setuptools-53.0.0-15.el9.noarch 34% [================                               ] 443 kB/s | 1.5 MB     00:06 ETA(4/9): python3-setuptools-53.0.0-15.el9.noarch.rpm                                                     806 kB/s | 831 kB     00:01    
+(5-6/9): python3-distro-1.5.0-7.el9.noarch.rpm   40% [===================                            ] 482 kB/s | 1.7 MB     00:05 ETA(5/9): python3-distro-1.5.0-7.el9.noarch.rpm                                                           230 kB/s |  36 kB     00:00    
+(6-7/9): python3-libselinux-3.6-4.el9.x86_64.rpm 44% [====================-                          ] 509 kB/s | 1.8 MB     00:04 ETA(6/9): python3-setools-4.4.4-1.el9.x86_64.rpm                                                          508 kB/s | 551 kB     00:01    
+(7-8/9): python3-libsemanage-3.6-5.el9_6.x86_64. 44% [=====================                          ] 515 kB/s | 1.9 MB     00:04 ETA(7/9): python3-libsemanage-3.6-5.el9_6.x86_64.rpm                                                      561 kB/s |  78 kB     00:00    
+(8-9/9): python3-policycoreutils-3.6-9.el9.noarc 46% [=====================-                         ] 517 kB/s | 2.0 MB     00:04 ETA(8-9/9): python3-policycoreutils-3.6-9.el9.noarc 61% [============================-                  ] 611 kB/s | 2.6 MB     00:02 ETA(8/9): python3-libselinux-3.6-4.el9.x86_64.rpm                                                         347 kB/s | 186 kB     00:00    
+(9/9): python3-policycoreutils-3.6-9.el9.noarch. 65% [==============================-                ] 638 kB/s | 2.7 MB     00:02 ETA(9/9): python3-policycoreutils-3.6-9.el9.noarch. 85% [========================================       ] 771 kB/s | 3.6 MB     00:00 ETA(9/9): python3-policycoreutils-3.6-9.el9.noarch.rpm                                                    2.0 MB/s | 2.0 MB     00:01    
+---------------------------------------------------------------------------------------------------------------------------------------
+Total                                                                                                  810 kB/s | 4.2 MB     00:05     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :  [===========                                                                                               ] 1/1  Preparing        :  [=======================                                                                                   ] 1/1  Preparing        :  [==================================                                                                        ] 1/1  Preparing        :  [==============================================                                                            ] 1/1  Preparing        :  [==========================================================                                                ] 1/1  Preparing        :  [=====================================================================                                     ] 1/1  Preparing        :  [=================================================================================                         ] 1/1  Preparing        :  [=============================================================================================             ] 1/1  Preparing        :                                                                                                               1/1 
+  Installing       : python3-libselinux-3.6-4.el9.x86_64 [                                                                       ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [===                                                                    ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [====                                                                   ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [========                                                               ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [============                                                           ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [===============                                                        ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [===================                                                    ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [=======================                                                ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [==========================                                             ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [==============================                                         ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [==================================                                     ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [===================================                                    ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [=======================================                                ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [===========================================                            ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [==============================================                         ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [==================================================                     ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [======================================================                 ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [==========================================================             ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [=============================================================          ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [================================================================       ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [====================================================================   ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64 [====================================================================== ] 1/9  Installing       : python3-libselinux-3.6-4.el9.x86_64                                                                           1/9 
+  Installing       : python3-setuptools-53.0.0-15.el9.noarch [                                                                   ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=                                                                  ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [==                                                                 ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [===                                                                ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [====                                                               ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=====                                                              ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [======                                                             ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=======                                                            ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [========                                                           ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=========                                                          ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [==========                                                         ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [===========                                                        ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [============                                                       ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=============                                                      ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [==============                                                     ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [===============                                                    ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [================                                                   ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=================                                                  ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [==================                                                 ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [===================                                                ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [====================                                               ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=====================                                              ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [======================                                             ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=======================                                            ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [========================                                           ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=========================                                          ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [==========================                                         ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [===========================                                        ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [============================                                       ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=============================                                      ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [==============================                                     ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [===============================                                    ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [================================                                   ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=================================                                  ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [==================================                                 ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [===================================                                ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [====================================                               ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=====================================                              ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [======================================                             ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=======================================                            ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [========================================                           ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=========================================                          ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [==========================================                         ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [===========================================                        ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [============================================                       ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=============================================                      ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [==============================================                     ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [===============================================                    ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [================================================                   ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=================================================                  ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [==================================================                 ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [===================================================                ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [====================================================               ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=====================================================              ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [======================================================             ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=======================================================            ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [========================================================           ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=========================================================          ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [==========================================================         ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [===========================================================        ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [============================================================       ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=============================================================      ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [==============================================================     ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [===============================================================    ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [================================================================   ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [=================================================================  ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch [================================================================== ] 2/9  Installing       : python3-setuptools-53.0.0-15.el9.noarch                                                                       2/9 
+  Installing       : python3-setools-4.4.4-1.el9.x86_64 [                                                                        ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [=                                                                       ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [==                                                                      ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [===                                                                     ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [====                                                                    ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [=====                                                                   ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [======                                                                  ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [=======                                                                 ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [========                                                                ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [=========                                                               ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [==========                                                              ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [===========                                                             ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [============                                                            ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [=============                                                           ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [==============                                                          ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [===============                                                         ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [================                                                        ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [==================                                                      ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [===================                                                     ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [====================                                                    ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [=====================                                                   ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [======================                                                  ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [=======================                                                 ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [========================                                                ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [=========================                                               ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [==========================                                              ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [===========================                                             ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [============================                                            ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [=============================                                           ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [==============================                                          ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [================================                                        ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [=================================                                       ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [==================================                                      ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [===================================                                     ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [====================================                                    ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [=====================================                                   ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [======================================                                  ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [========================================                                ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [=========================================                               ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [===========================================                             ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [============================================                            ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [==============================================                          ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [===============================================                         ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [================================================                        ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [=================================================                       ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [==================================================                      ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [===================================================                     ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [====================================================                    ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [=====================================================                   ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [======================================================                  ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [=======================================================                 ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [========================================================                ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [=========================================================               ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [==========================================================              ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [===========================================================             ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [============================================================            ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [=============================================================           ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [==============================================================          ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [===============================================================         ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [================================================================        ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [=================================================================       ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [==================================================================      ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [===================================================================     ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [====================================================================    ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [=====================================================================   ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [======================================================================  ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64 [======================================================================= ] 3/9  Installing       : python3-setools-4.4.4-1.el9.x86_64                                                                            3/9 
+  Installing       : python3-distro-1.5.0-7.el9.noarch [                                                                         ] 4/9  Installing       : python3-distro-1.5.0-7.el9.noarch [===============                                                          ] 4/9  Installing       : python3-distro-1.5.0-7.el9.noarch [================                                                         ] 4/9  Installing       : python3-distro-1.5.0-7.el9.noarch [================================                                         ] 4/9  Installing       : python3-distro-1.5.0-7.el9.noarch [==================================                                       ] 4/9  Installing       : python3-distro-1.5.0-7.el9.noarch [=====================================                                    ] 4/9  Installing       : python3-distro-1.5.0-7.el9.noarch [========================================                                 ] 4/9  Installing       : python3-distro-1.5.0-7.el9.noarch [=========================================                                ] 4/9  Installing       : python3-distro-1.5.0-7.el9.noarch [========================================================                 ] 4/9  Installing       : python3-distro-1.5.0-7.el9.noarch [=============================================================            ] 4/9  Installing       : python3-distro-1.5.0-7.el9.noarch [================================================================         ] 4/9  Installing       : python3-distro-1.5.0-7.el9.noarch [===================================================================      ] 4/9  Installing       : python3-distro-1.5.0-7.el9.noarch [======================================================================== ] 4/9  Installing       : python3-distro-1.5.0-7.el9.noarch                                                                             4/9 
+  Installing       : python3-libsemanage-3.6-5.el9_6.x86_64 [                                                                    ] 5/9  Installing       : python3-libsemanage-3.6-5.el9_6.x86_64 [====                                                                ] 5/9  Installing       : python3-libsemanage-3.6-5.el9_6.x86_64 [==========                                                          ] 5/9  Installing       : python3-libsemanage-3.6-5.el9_6.x86_64 [===============                                                     ] 5/9  Installing       : python3-libsemanage-3.6-5.el9_6.x86_64 [====================                                                ] 5/9  Installing       : python3-libsemanage-3.6-5.el9_6.x86_64 [=========================                                           ] 5/9  Installing       : python3-libsemanage-3.6-5.el9_6.x86_64 [===============================                                     ] 5/9  Installing       : python3-libsemanage-3.6-5.el9_6.x86_64 [====================================                                ] 5/9  Installing       : python3-libsemanage-3.6-5.el9_6.x86_64 [=========================================                           ] 5/9  Installing       : python3-libsemanage-3.6-5.el9_6.x86_64 [==============================================                      ] 5/9  Installing       : python3-libsemanage-3.6-5.el9_6.x86_64 [===================================================                 ] 5/9  Installing       : python3-libsemanage-3.6-5.el9_6.x86_64 [========================================================            ] 5/9  Installing       : python3-libsemanage-3.6-5.el9_6.x86_64 [=========================================================           ] 5/9  Installing       : python3-libsemanage-3.6-5.el9_6.x86_64 [===========================================================         ] 5/9  Installing       : python3-libsemanage-3.6-5.el9_6.x86_64 [================================================================    ] 5/9  Installing       : python3-libsemanage-3.6-5.el9_6.x86_64 [=================================================================== ] 5/9  Installing       : python3-libsemanage-3.6-5.el9_6.x86_64                                                                        5/9 
+  Installing       : python3-audit-3.1.5-9.el9.x86_64 [                                                                          ] 6/9  Installing       : python3-audit-3.1.5-9.el9.x86_64 [======                                                                    ] 6/9  Installing       : python3-audit-3.1.5-9.el9.x86_64 [==============                                                            ] 6/9  Installing       : python3-audit-3.1.5-9.el9.x86_64 [====================                                                      ] 6/9  Installing       : python3-audit-3.1.5-9.el9.x86_64 [===========================                                               ] 6/9  Installing       : python3-audit-3.1.5-9.el9.x86_64 [==================================                                        ] 6/9  Installing       : python3-audit-3.1.5-9.el9.x86_64 [========================================                                  ] 6/9  Installing       : python3-audit-3.1.5-9.el9.x86_64 [================================================                          ] 6/9  Installing       : python3-audit-3.1.5-9.el9.x86_64 [=================================================                         ] 6/9  Installing       : python3-audit-3.1.5-9.el9.x86_64 [========================================================                  ] 6/9  Installing       : python3-audit-3.1.5-9.el9.x86_64 [==============================================================            ] 6/9  Installing       : python3-audit-3.1.5-9.el9.x86_64 [=================================================================         ] 6/9  Installing       : python3-audit-3.1.5-9.el9.x86_64 [========================================================================  ] 6/9  Installing       : python3-audit-3.1.5-9.el9.x86_64 [========================================================================= ] 6/9  Installing       : python3-audit-3.1.5-9.el9.x86_64                                                                              6/9 
+  Installing       : checkpolicy-3.6-1.el9.x86_64 [                                                                              ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [=                                                                             ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [===                                                                           ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [====                                                                          ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [======                                                                        ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [=======                                                                       ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [=========                                                                     ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [==========                                                                    ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [============                                                                  ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [==============                                                                ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [================                                                              ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [=================                                                             ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [===================                                                           ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [=====================                                                         ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [======================                                                        ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [========================                                                      ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [==========================                                                    ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [============================                                                  ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [=============================                                                 ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [===============================                                               ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [================================                                              ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [==================================                                            ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [===================================                                           ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [=====================================                                         ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [=======================================                                       ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [=========================================                                     ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [==========================================                                    ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [============================================                                  ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [==============================================                                ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [===============================================                               ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [=================================================                             ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [===================================================                           ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [=====================================================                         ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [=======================================================                       ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [========================================================                      ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [==========================================================                    ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [============================================================                  ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [=============================================================                 ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [===============================================================               ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [================================================================              ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [==================================================================            ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [====================================================================          ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [======================================================================        ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [=======================================================================       ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [=========================================================================     ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [==========================================================================    ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [============================================================================  ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64 [============================================================================= ] 7/9  Installing       : checkpolicy-3.6-1.el9.x86_64                                                                                  7/9 
+  Installing       : python3-policycoreutils-3.6-9.el9.noarch [                                                                  ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=                                                                 ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [==                                                                ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [===                                                               ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [====                                                              ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=====                                                             ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [======                                                            ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=======                                                           ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [========                                                          ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=========                                                         ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [==========                                                        ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [===========                                                       ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [============                                                      ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=============                                                     ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [==============                                                    ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [===============                                                   ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [================                                                  ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=================                                                 ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [==================                                                ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [===================                                               ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [====================                                              ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=====================                                             ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [======================                                            ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=======================                                           ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [========================                                          ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=========================                                         ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [==========================                                        ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [===========================                                       ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [============================                                      ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=============================                                     ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [==============================                                    ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [===============================                                   ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [================================                                  ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=================================                                 ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [==================================                                ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [===================================                               ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [====================================                              ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=====================================                             ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [======================================                            ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=======================================                           ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [========================================                          ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=========================================                         ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [==========================================                        ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [===========================================                       ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [============================================                      ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=============================================                     ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [==============================================                    ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [===============================================                   ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [================================================                  ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=================================================                 ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [==================================================                ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [===================================================               ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [====================================================              ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=====================================================             ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [======================================================            ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=======================================================           ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [========================================================          ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=========================================================         ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [==========================================================        ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [===========================================================       ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [============================================================      ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [=============================================================     ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [==============================================================    ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [===============================================================   ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [================================================================  ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch [================================================================= ] 8/9  Installing       : python3-policycoreutils-3.6-9.el9.noarch                                                                      8/9 
+  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [                                                             ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [=======                                                      ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [==============                                               ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [=============================                                ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [==================================                           ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [=====================================                        ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [=======================================                      ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [========================================                     ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [==========================================                   ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [===========================================                  ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [============================================                 ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [=============================================                ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [==============================================               ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [===============================================              ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [=================================================            ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [==================================================           ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [===================================================          ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [=====================================================        ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [======================================================       ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [=======================================================      ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [========================================================     ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [=========================================================    ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [==========================================================   ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [===========================================================  ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch [============================================================ ] 9/9  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch                                                                 9/9 
+  Running scriptlet: policycoreutils-python-utils-3.6-9.el9.noarch                                                                 9/9 
+  Verifying        : python3-setools-4.4.4-1.el9.x86_64                                                                            1/9 
+  Verifying        : python3-setuptools-53.0.0-15.el9.noarch                                                                       2/9 
+  Verifying        : checkpolicy-3.6-1.el9.x86_64                                                                                  3/9 
+  Verifying        : policycoreutils-python-utils-3.6-9.el9.noarch                                                                 4/9 
+  Verifying        : python3-audit-3.1.5-9.el9.x86_64                                                                              5/9 
+  Verifying        : python3-distro-1.5.0-7.el9.noarch                                                                             6/9 
+  Verifying        : python3-libselinux-3.6-4.el9.x86_64                                                                           7/9 
+  Verifying        : python3-libsemanage-3.6-5.el9_6.x86_64                                                                        8/9 
+  Verifying        : python3-policycoreutils-3.6-9.el9.noarch                                                                      9/9 
+
+Installed:
+  checkpolicy-3.6-1.el9.x86_64               policycoreutils-python-utils-3.6-9.el9.noarch   python3-audit-3.1.5-9.el9.x86_64         
+  python3-distro-1.5.0-7.el9.noarch          python3-libselinux-3.6-4.el9.x86_64             python3-libsemanage-3.6-5.el9_6.x86_64   
+  python3-policycoreutils-3.6-9.el9.noarch   python3-setools-4.4.4-1.el9.x86_64              python3-setuptools-53.0.0-15.el9.noarch  
+
+Complete!
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7msudo semanage fcontext -a -t httpd_sys_content_t "/var/www/r16-site(/.*)?"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo semanage fcontext -a -t httpd_sys_content_t "/var/www/r16-site(/.*)?"
+[?2004l]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7msudo restorecon -Rv /var/www/r16-site[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo restorecon -Rv /var/www/r16-site
+[?2004lRelabeled /var/www/r16-site from unconfined_u:object_r:var_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0
+Relabeled /var/www/r16-site/index.html from unconfined_u:object_r:user_tmp_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7mls -Zd /var/www/r16-site /var/www/r16-site/index.html[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls -Zd /var/www/r16-site /var/www/r16-site/index.html
+[?2004lunconfined_u:object_r:httpd_sys_content_t:s0 [0m[01;34m/var/www/r16-site[0m
+unconfined_u:object_r:httpd_sys_content_t:s0 /var/www/r16-site/index.html
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ ls -d
+[?2004l[0m[01;34m.[0m
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ ls =[K-l
+[?2004ltotal 0
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7msemanage fcontext -l -C[27msemanage fcontext -l -C
+[?2004lValueError: SELinux policy is not managed or store cannot be accessed.
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ sudo [7msemanage fcontext -l -C[27msemanage fcontext -l -C
+[?2004lSELinux fcontext                                   type               Context
+
+/var/www/r16-site(/.*)?                            all files          system_u:object_r:httpd_sys_content_t:s0 
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7msemanage fcontext -l -C[27msemanage fcontext -l -C V[K[7m/var/www/r16-site/index.html[27m/var/www/r16-site/index.html
+[?2004lValueError: SELinux policy is not managed or store cannot be accessed.
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ semanage fcontext -l -C /var/www/r16-site/index.html[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[1@s[1@u[1@d[1@o[1@ 
+[?2004lSELinux fcontext                                   type               Context
+
+/var/www/r16-site(/.*)?                            all files          system_u:object_r:httpd_sys_content_t:s0 
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7msudo semanage fcontext -l -C[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo semanage fcontext -l -C
+[?2004lSELinux fcontext                                   type               Context
+
+/var/www/r16-site(/.*)?                            all files          system_u:object_r:httpd_sys_content_t:s0 
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7msudo tee /etc/nginx/conf.d/r16.conf << 'EOF'[27m
+[7mserver {[27m
+[7mlisten 8081;[27m
+[7mroot /var/www/r16-site;[27m
+[7mindex index.html;[27m
+[7m}[27m
+[7mEOF[27m[A[A[A[A[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo tee /etc/nginx/conf.d/r16.conf << 'EOF'
+server {
+listen 8081;
+root /var/www/r16-site;
+index index.html;
+}
+EOF
+[?2004lserver {
+listen 8081;
+root /var/www/r16-site;
+index index.html;
+}
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7msudo nginx -t && sudo systemctl restart nginx[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo nginx -t && sudo systemctl restart nginx
+[?2004lnginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+[0;1;31mJob for nginx.service failed because the control process exited with error code.[0m
+[0;1;31mSee "systemctl status nginx.service" and "journalctl -xeu nginx.service" for details.[0m
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7m• curl -i 127.0.0[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C• curl -i 127.0.0
+[A
+[?2004lbash: •: command not found
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ • curl -i 127.0.0[C[1P
+[?2004lcurl: (7) Failed to connect to 127.0.0 port 80: Connection refused
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7msudo semanage fcontext -l -C[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo semanage fcontext -l -C
+[?2004lSELinux fcontext                                   type               Context
+
+/var/www/r16-site(/.*)?                            all files          system_u:object_r:httpd_sys_content_t:s0 
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ sudo semanage fcontext -l -C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[12P curl -i 127.0.0[1@h[1@t[1@t[1@p[1@s[1@/[1@/[1@:[1P[1@:[1P[1@:[1P
+[?2004lbash: http://: No such file or directory
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ http:// curl -i 127.0.0[1P
+[?2004lbash: http://curl: No such file or directory
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7msudo vim /etc/nginx/conf.d/r16.conf[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo vim /etc/nginx/conf.d/r16.conf
+[?2004lsudo: vim: command not found
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ nano /etc//nginx/conf.d/r16.conf 
+[?2004lbash: nano: command not found
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ dnf get install -y [K[K[Knano
+[?2004lNo such command: get. Please use /usr/bin/dnf --help
+It could be a DNF plugin command, try: "dnf install 'dnf-command(get)'"
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ dnf get install nano[C[1P[1P[1P
+[?2004lError: This command has to be run with superuser privileges (under the root user on most systems).
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ dnf  install nano[1@s[1@u[C[1@d[1@o[1@ 
+[?2004lLast metadata expiration check: 0:13:51 ago on Fri 25 Dec 2026 07:46:19 PM IST.
+Dependencies resolved.
+=======================================================================================================================================
+ Package                      Architecture                   Version                              Repository                      Size
+=======================================================================================================================================
+Installing:
+ [1m[32mnano                        (B[m x86_64                         5.6.1-7.el9                          baseos                         691 k
+
+Transaction Summary
+=======================================================================================================================================
+Install  1 Package
+
+Total download size: 691 k
+Installed size: 2.7 M
+Is this ok [y/N]: y
+Downloading Packages:
+                                                     [===                                            ] ---  B/s |   0  B     --:-- ETA                                                     [===                                            ] ---  B/s |   0  B     --:-- ETA                                                     [   ===                                         ] ---  B/s |   0  B     --:-- ETAnano-5.6.1-7.el9.x86_64.rpm                       0% [                                               ] ---  B/s |   0  B     --:-- ETAnano-5.6.1-7.el9.x86_64.rpm                       0% [                                               ] ---  B/s |   0  B     --:-- ETAnano-5.6.1-7.el9.x86_64.rpm                      14% [======-                                        ] 333 kB/s | 101 kB     00:01 ETAnano-5.6.1-7.el9.x86_64.rpm                      76% [===================================-           ] 399 kB/s | 528 kB     00:00 ETAnano-5.6.1-7.el9.x86_64.rpm                                                                            633 kB/s | 691 kB     00:01    
+---------------------------------------------------------------------------------------------------------------------------------------
+Total                                                                                                  297 kB/s | 691 kB     00:02     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                                                                               1/1 
+  Installing       : nano-5.6.1-7.el9.x86_64 [                                                                                   ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=                                                                                  ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [==                                                                                 ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [===                                                                                ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [====                                                                               ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=====                                                                              ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [======                                                                             ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=======                                                                            ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [========                                                                           ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=========                                                                          ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [===========                                                                        ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [============                                                                       ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=============                                                                      ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [==============                                                                     ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [===============                                                                    ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=================                                                                  ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [==================                                                                 ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [===================                                                                ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [====================                                                               ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=====================                                                              ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=======================                                                            ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [========================                                                           ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=========================                                                          ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [==========================                                                         ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [===========================                                                        ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [============================                                                       ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=============================                                                      ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [==============================                                                     ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [===============================                                                    ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [================================                                                   ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [==================================                                                 ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [===================================                                                ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [====================================                                               ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=====================================                                              ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [======================================                                             ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=======================================                                            ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [========================================                                           ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=========================================                                          ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [==========================================                                         ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [===========================================                                        ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [============================================                                       ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=============================================                                      ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [==============================================                                     ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [===============================================                                    ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [================================================                                   ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=================================================                                  ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [===================================================                                ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [====================================================                               ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=====================================================                              ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [======================================================                             ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=======================================================                            ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [========================================================                           ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=========================================================                          ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [==========================================================                         ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [===========================================================                        ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [============================================================                       ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=============================================================                      ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [==============================================================                     ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [===============================================================                    ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [================================================================                   ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=================================================================                  ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [===================================================================                ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [====================================================================               ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=====================================================================              ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [======================================================================             ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=======================================================================            ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=========================================================================          ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [==========================================================================         ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [===========================================================================        ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [============================================================================       ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=============================================================================      ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [==============================================================================     ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [===============================================================================    ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [================================================================================   ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [=================================================================================  ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64 [================================================================================== ] 1/1  Installing       : nano-5.6.1-7.el9.x86_64                                                                                       1/1 
+  Running scriptlet: nano-5.6.1-7.el9.x86_64                                                                                       1/1 
+  Verifying        : nano-5.6.1-7.el9.x86_64                                                                                       1/1 
+
+Installed:
+  nano-5.6.1-7.el9.x86_64                                                                                                              
+
+Complete!
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ nansudo dnf  install nano[5P[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[3@get[C[C[C[C[C[C[C[C[C[C[C[C[Cnano /etc//nginx/conf.d/r16.conf 
+[?2004l[?2004h[?1049h[22;0;0t[1;32r(B[m[4l[?7h[39;49m[?1h=[?1h=[?25l[39;49m(B[m[H[2J[30;61H(B[0;7m[ Reading... ](B[m[30;42H(B[0;1m[37m[41m[ File '/etc//nginx/conf.d/r16.conf' is unwritable ][39;49m(B[m[H(B[0;7m  GNU nano 5.6.1                                         /etc//nginx/conf.d/r16.conf                                                   [1;134H(B[m[31d(B[0;7m^G(B[m Help[31;17H(B[0;7m^O(B[m Write Out    (B[0;7m^W(B[m Where Is     (B[0;7m^K(B[m Cut[31;65H(B[0;7m^T(B[m Execute	(B[0;7m^C(B[m Location     (B[0;7mM-U(B[m Undo[31;113H(B[0;7mM-A(B[m Set Mark[32d(B[0;7m^X(B[m Exit[32;17H(B[0;7m^R(B[m Read File    (B[0;7m^\(B[m Replace	(B[0;7m^U(B[m Paste[32;65H(B[0;7m^J(B[m Justify	(B[0;7m^_(B[m Go To Line   (B[0;7mM-E(B[m Redo[32;113H(B[0;7mM-6(B[m Copy[2dserver {[3dlisten 8081;[4droot /var/www/r16-site;[5dindex index.html;[6d}[2d[?12l[?25h[?25l[3d[?12l[?25h[?25ll[?12l[?25h[?25li[?12l[?25h[?25ls[?12l[?25h[?25lt[?12l[?25h[?25le[?12l[?25h[?25ln[?12l[?25h[?25l [?12l[?25h[?25l	[?12l[?25h[?25l0[?12l[?25h[?25l8[?12l[?25h[?25l1[?12l[?25h[?25l[1;126H(B[0;7mModified(B[m[3;11H;[K[?12l[?25h[?25lo;[?12l[?25h[?25l[31;17H[29X[31;46H(B[0;7mM-F(B[m New Buffer[15X[31;81H          (B[0;7m^X(B[m Execute Command[K[32;2H(B[0;7mC(B[m Cancel	[29X[32;46H(B[0;7mM-N(B[m No Conversion            	          (B[0;7m^T(B[m Browse[K[30d(B[0;7mFile to insert [from ./]:                                                                                                              [30;27H(B[m[?12l[?25h[?25l(B[0;7m0(B[m[?12l[?25h[?25l(B[0;7m (B[m[?12l[?25h[?25l[30;61H[1K (B[0;7m[ Cancelled ](B[m[K[31;17H(B[0;7m^O(B[m Write Out    (B[0;7m^W(B[m Where Is     (B[0;7m^K(B[m Cut          (B[0;7m^T(B[m Execute	(B[0;7m^C(B[m Location     (B[0;7mM-U(B[m Undo        (B[0;7mM-A(B[m Set Mark[32;2H(B[0;7mX(B[m Exit  	(B[0;7m^R(B[m Read File    (B[0;7m^\(B[m Replace      (B[0;7m^U(B[m Paste        (B[0;7m^J(B[m Justify	(B[0;7m^_(B[m Go To Line   (B[0;7mM-E(B[m Redo[32;113H(B[0;7mM-6(B[m Copy[3;12H[?12l[?25h[?25l[A	[?12l[?25h[?25l[3;12H[?12l[?25h[?25l;[K[?12l[?25h[?25l0;[?12l[?25h[?25l;[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[31;17H[17X[31;34H(B[0;7m^W(B[m Begin of Paragr.  [31;65H  (B[0;7m^Y(B[m First Line[20X[31;100H(B[0;7m^T(B[m Go To Text[K[32;2H(B[0;7mC(B[m Cancel	[17X[32;34H(B[0;7m^O(B[m End of Paragraph    [32;65H  (B[0;7m^V(B[m Last Line[K[31;113H[A(B[0;7mEnter line number, column number:                                                                                                      [30;35H(B[m[?12l[?25h[?25l[30;61H[1K (B[0;7m[ Cancelled ](B[m[K[31;17H(B[0;7m^O(B[m Write Out    (B[0;7m^W(B[m Where Is     (B[0;7m^K(B[m Cut[31;65H(B[0;7m^T(B[m Execute      (B[0;7m^C(B[m Location     (B[0;7mM-U(B[m Undo        (B[0;7mM-A(B[m Set Mark[32;2H(B[0;7mX(B[m Exit  	(B[0;7m^R(B[m Read File    (B[0;7m^\(B[m Replace      (B[0;7m^U(B[m Paste[32;65H(B[0;7m^J(B[m Justify      (B[0;7m^_(B[m Go To Line   (B[0;7mM-E(B[m Redo[32;113H(B[0;7mM-6(B[m Copy[3d[?12l[?25h[?25l[7d[?12l[?25h[?25l[2d[?12l[?25h[?25l[31;17H[17X[31;34H(B[0;7mM-D(B[m DOS Format       [31;65H  (B[0;7mM-A(B[m Append[23X[31;100H(B[0;7mM-B(B[m Backup File[K[32;2H(B[0;7mC(B[m Cancel	[17X[32;34H(B[0;7mM-M(B[m Mac Format         [32;65H  (B[0;7mM-P(B[m Prepend[22X[32;100H(B[0;7m^T(B[m Browse[K[30d(B[0;7mFile Name to Write: /etc//nginx/conf.d/r16.conf                                                                                        [30;48H(B[m[?12l[?25h[?25l[30;35H[1K (B[0;1m[37m[41m[ Error writing /etc//nginx/conf.d/r16.conf: Permission denied ][39;49m(B[m[K[31;17H(B[0;7m^O(B[m Write Out    (B[0;7m^W(B[m Where Is     (B[0;7m^K(B[m Cut[31;65H(B[0;7m^T(B[m Execute      (B[0;7m^C(B[m Location     (B[0;7mM-U(B[m Undo        (B[0;7mM-A(B[m Set Mark[32;2H(B[0;7mX(B[m Exit  	(B[0;7m^R(B[m Read File    (B[0;7m^\(B[m Replace      (B[0;7m^U(B[m Paste[32;65H(B[0;7m^J(B[m Justify      (B[0;7m^_(B[m Go To Line   (B[0;7mM-E(B[m Redo        (B[0;7mM-6(B[m Copy[2d[?12l[?25h[?25l[30d(B[0;7mSave modified buffer?                                                                                                                  [31;1H Y(B[m Yes[K[32d(B[0;7m N(B[m No  [32;18H(B[0;7mC(B[m Cancel[K[30;23H[?12l[?25h[?25l[31d(B[0;7m^G(B[m Help[31;34H(B[0;7mM-D(B[m DOS Format[31;67H(B[0;7mM-A(B[m Append[31;100H(B[0;7mM-B(B[m Backup File[32d(B[0;7m^C(B[m Cancel	         [32;34H(B[0;7mM-M(B[m Mac Format[32;67H(B[0;7mM-P(B[m Prepend[32;100H(B[0;7m^T(B[m Browse[30d(B[0;7mFile Name to Write: /etc//nginx/conf.d/r16.conf(B[m[?12l[?25h[?25l[30;35H[1K (B[0;1m[37m[41m[ Error writing /etc//nginx/conf.d/r16.conf: Permission denied ][39;49m(B[m[K[31;17H(B[0;7m^O(B[m Write Out    (B[0;7m^W(B[m Where Is     (B[0;7m^K(B[m Cut[31;65H(B[0;7m^T(B[m Execute      (B[0;7m^C(B[m Location     (B[0;7mM-U(B[m Undo        (B[0;7mM-A(B[m Set Mark[32;2H(B[0;7mX(B[m Exit  	(B[0;7m^R(B[m Read File    (B[0;7m^\(B[m Replace      (B[0;7m^U(B[m Paste[32;65H(B[0;7m^J(B[m Justify      (B[0;7m^_(B[m Go To Line   (B[0;7mM-E(B[m Redo        (B[0;7mM-6(B[m Copy[2d[?12l[?25h[?25l[30d(B[0;7mSave modified buffer?                                                                                                                  [31;1H Y(B[m Yes[K[32d(B[0;7m N(B[m No  [32;18H(B[0;7mC(B[m Cancel[K[30;23H[?12l[?25h[?25l[?12l[?25h[?25l[J[32d[?12l[?25h[32;1H[?1049l[23;0;0t[?1l>[?2004l]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ nano /etc//nginx/conf.d/r16.conf [1@s[1@u[1@d[1@o[1@ 
+[?2004l[?2004h[?1049h[22;0;0t[1;32r(B[m[4l[?7h[39;49m[?1h=[?1h=[?25l[39;49m(B[m[H[2J[30;61H(B[0;7m[ Reading... ](B[m[30;60H(B[0;7m[ Read 5 lines ](B[m[H(B[0;7m  GNU nano 5.6.1                                         /etc//nginx/conf.d/r16.conf                                                   [1;134H(B[m[31d(B[0;7m^G(B[m Help[31;17H(B[0;7m^O(B[m Write Out    (B[0;7m^W(B[m Where Is     (B[0;7m^K(B[m Cut[31;65H(B[0;7m^T(B[m Execute	(B[0;7m^C(B[m Location     (B[0;7mM-U(B[m Undo[31;113H(B[0;7mM-A(B[m Set Mark[32d(B[0;7m^X(B[m Exit[32;17H(B[0;7m^R(B[m Read File    (B[0;7m^\(B[m Replace	(B[0;7m^U(B[m Paste[32;65H(B[0;7m^J(B[m Justify	(B[0;7m^_(B[m Go To Line   (B[0;7mM-E(B[m Redo[32;113H(B[0;7mM-6(B[m Copy[2dserver {[3dlisten 8081;[4droot /var/www/r16-site;[5dindex index.html;[6d}[2d[?12l[?25h[?25l[3d[?12l[?25h[?25ll[?12l[?25h[?25li[?12l[?25h[?25ls[?12l[?25h[?25lt[?12l[?25h[?25le[?12l[?25h[?25ln[?12l[?25h[?25l [?12l[?25h[?25l	[?12l[?25h[?25l0[?12l[?25h[?25l8[?12l[?25h[?25l1[?12l[?25h[?25l[1;126H(B[0;7mModified(B[m[3;11H;[K[?12l[?25h[?25l0;[?12l[?25h[?25l7[4;29r8[4dM[1;32r[3;12H [4d;[?12l[?25h[?25l[4;29r[29;1H
+[1;32r[3;12H;[?12l[?25h[?25l[31;17H[17X[31;34H(B[0;7mM-D(B[m DOS Format       [31;65H  (B[0;7mM-A(B[m Append[23X[31;100H(B[0;7mM-B(B[m Backup File[K[32;2H(B[0;7mC(B[m Cancel	[17X[32;34H(B[0;7mM-M(B[m Mac Format         [32;65H  (B[0;7mM-P(B[m Prepend[22X[32;100H(B[0;7m^T(B[m Browse[K[30d(B[0;7mFile Name to Write: /etc//nginx/conf.d/r16.conf                                                                                        [30;48H(B[m[?12l[?25h[?25l[30;60H[1K (B[0;7m[ Writing... ](B[m[K[1;126H(B[0;7m        (B[m[30;60H(B[0;7m[ Wrote 5 lines ](B[m[31;17H(B[0;7m^O(B[m Write Out    (B[0;7m^W(B[m Where Is     (B[0;7m^K(B[m Cut[31;65H(B[0;7m^T(B[m Execute      (B[0;7m^C(B[m Location     (B[0;7mM-U(B[m Undo        (B[0;7mM-A(B[m Set Mark[32;2H(B[0;7mX(B[m Exit  	(B[0;7m^R(B[m Read File    (B[0;7m^\(B[m Replace      (B[0;7m^U(B[m Paste[32;65H(B[0;7m^J(B[m Justify      (B[0;7m^_(B[m Go To Line   (B[0;7mM-E(B[m Redo        (B[0;7mM-6(B[m Copy[3;12H[?12l[?25h[?25l[30d[J[32d[?12l[?25h[32;1H[?1049l[23;0;0t[?1l>[?2004l]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7mcurl -i http://127.0.0[27mcurl -i http://127.0.0[C
+[?2004lcurl: (7) Failed to connect to 127.0.0 port 80: Connection refused
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ curl -i http://127.0.0[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[Klsof -i :80800[K
+[?2004lbash: lsof: command not found
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ lsof -i :8080[C[C[C[C[C[C[C[C[C[C[C
+[?2004lbash: lsof: command not found
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ ss -tulnp
+[?2004lNetid        State         Recv-Q        Send-Q               Local Address:Port               Peer Address:Port        Process        
+udp          UNCONN        0             0                        127.0.0.1:323                     0.0.0.0:*                          
+udp          UNCONN        0             0                            [::1]:323                        [::]:*                          
+tcp          LISTEN        0             128                        0.0.0.0:22                      0.0.0.0:*                          
+tcp          LISTEN        0             128                           [::]:22                         [::]:*                          
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ 
+[?2004l]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7msudo nginx -t && sudo systemctl restart nginx[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo nginx -t && sudo systemctl restart nginx
+[?2004lnginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7mss -tulnp | grep 8080[27mss -tulnp | grep 8080
+[?2004ltcp   LISTEN 0      511          0.0.0.0:[01;31m[K8080[m[K      0.0.0.0:*          
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7mcurl -i http://127.0.0[27mcurl -i http://127.0.0
+[?2004lHTTP/1.1 200 OK
+[1mServer[0m: nginx/1.20.1
+[1mDate[0m: Fri, 25 Dec 2026 14:34:28 GMT
+[1mContent-Type[0m: text/html
+[1mContent-Length[0m: 7620
+[1mLast-Modified[0m: Fri, 12 Dec 2025 19:34:58 GMT
+[1mConnection[0m: keep-alive
+[1mETag[0m: "693c6e62-1dc4"
+[1mAccept-Ranges[0m: bytes
+
+<!doctype html>
+<html>
+  <head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>HTTP Server Test Page powered by: Rocky Linux</title>
+    <style type="text/css">
+      /*<![CDATA[*/
+      
+      html {
+        height: 100%;
+        width: 100%;
+      }  
+        body {
+  background: rgb(20,72,50);
+  background: -moz-linear-gradient(180deg, rgba(23,43,70,1) 30%, rgba(0,0,0,1) 90%)  ;
+  background: -webkit-linear-gradient(180deg, rgba(23,43,70,1) 30%, rgba(0,0,0,1) 90%) ;
+  background: linear-gradient(180deg, rgba(23,43,70,1) 30%, rgba(0,0,0,1) 90%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#3c6eb4",endColorstr="#3c95b4",GradientType=1); 
+        color: white;
+        font-size: 0.9em;
+        font-weight: 400;
+        font-family: 'Montserrat', sans-serif;
+        margin: 0;
+        padding: 10em 6em 10em 6em;
+        box-sizing: border-box;      
+        
+      }
+
+   
+  h1 {
+    text-align: center;
+    margin: 0;
+    padding: 0.6em 2em 0.4em;
+    color: #fff;
+    font-weight: bold;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2em;
+  }
+  h1 strong {
+    font-weight: bolder;
+    font-family: 'Montserrat', sans-serif;
+  }
+  h2 {
+    font-size: 1.5em;
+    font-weight:bold;
+  }
+  
+  .title {
+    border: 1px solid black;
+    font-weight: bold;
+    position: relative;
+    float: right;
+    width: 150px;
+    text-align: center;
+    padding: 10px 0 10px 0;
+    margin-top: 0;
+  }
+  
+  .description {
+    padding: 45px 10px 5px 10px;
+    clear: right;
+    padding: 15px;
+  }
+  
+  .section {
+    padding-left: 3%;
+   margin-bottom: 10px;
+  }
+  
+  img {
+  
+    padding: 2px;
+    margin: 2px;
+  }
+  a:hover img {
+    padding: 2px;
+    margin: 2px;
+  }
+
+  :link {
+    color: rgb(199, 252, 77);
+    text-shadow:
+  }
+  :visited {
+    color: rgb(122, 206, 255);
+  }
+  a:hover {
+    color: rgb(16, 44, 122);
+  }
+  .row {
+    width: 100%;
+    padding: 0 10px 0 10px;
+  }
+  
+  footer {
+    padding-top: 6em;
+    margin-bottom: 6em;
+    text-align: center;
+    font-size: xx-small;
+    overflow:hidden;
+    clear: both;
+  }
+ 
+  .summary {
+    font-size: 140%;
+    text-align: center;
+  }
+
+  #rocky-poweredby img {
+    margin-left: -10px;
+  }
+
+  #logos img {
+    vertical-align: top;
+  }
+  
+  /* Desktop  View Options */
+ 
+  @media (min-width: 768px)  {
+  
+    body {
+      padding: 10em 20% !important;
+    }
+    
+    .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6,
+    .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12 {
+      float: left;
+    }
+  
+    .col-md-1 {
+      width: 8.33%;
+    }
+    .col-md-2 {
+      width: 16.66%;
+    }
+    .col-md-3 {
+      width: 25%;
+    }
+    .col-md-4 {
+      width: 33%;
+    }
+    .col-md-5 {
+      width: 41.66%;
+    }
+    .col-md-6 {
+      border-left:3px ;
+      width: 50%;
+      
+
+    }
+    .col-md-7 {
+      width: 58.33%;
+    }
+    .col-md-8 {
+      width: 66.66%;
+    }
+    .col-md-9 {
+      width: 74.99%;
+    }
+    .col-md-10 {
+      width: 83.33%;
+    }
+    .col-md-11 {
+      width: 91.66%;
+    }
+    .col-md-12 {
+      width: 100%;
+    }
+  }
+  
+  /* Mobile View Options */
+  @media (max-width: 767px) {
+    .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+      float: left;
+    }
+  
+    .col-sm-1 {
+      width: 8.33%;
+    }
+    .col-sm-2 {
+      width: 16.66%;
+    }
+    .col-sm-3 {
+      width: 25%;
+    }
+    .col-sm-4 {
+      width: 33%;
+    }
+    .col-sm-5 {
+      width: 41.66%;
+    }
+    .col-sm-6 {
+      width: 50%;
+    }
+    .col-sm-7 {
+      width: 58.33%;
+    }
+    .col-sm-8 {
+      width: 66.66%;
+    }
+    .col-sm-9 {
+      width: 74.99%;
+    }
+    .col-sm-10 {
+      width: 83.33%;
+    }
+    .col-sm-11 {
+      width: 91.66%;
+    }
+    .col-sm-12 {
+      width: 100%;
+    }
+    h1 {
+      padding: 0 !important;
+    }
+  }
+        
+  
+  </style>
+  </head>
+  <body>
+    <h1>HTTP Server <strong>Test Page</strong></h1>
+
+    <div class='row'>
+    
+      <div class='col-sm-12 col-md-6 col-md-6 '></div>
+          <p class="summary">This page is used to test the proper operation of
+            an HTTP server after it has been installed on a Rocky Linux system.
+            If you can read this page, it means that the software is working
+            correctly.</p>
+      </div>
+      
+      <div class='col-sm-12 col-md-6 col-md-6 col-md-offset-12'>
+     
+       
+        <div class='section'>
+          <h2>Just visiting?</h2>
+
+          <p>This website you are visiting is either experiencing problems or
+          could be going through maintenance.</p>
+
+          <p>If you would like the let the administrators of this website know
+          that you've seen this page instead of the page you've expected, you
+          should send them an email. In general, mail sent to the name
+          "webmaster" and directed to the website's domain should reach the
+          appropriate person.</p>
+
+          <p>The most common email address to send to is:
+          <strong>"webmaster@example.com"</strong></p>
+    
+          <h2>Note:</h2>
+          <p>The Rocky Linux distribution is a stable and reproduceable platform
+          based on the sources of Red Hat Enterprise Linux (RHEL). With this in
+          mind, please understand that:
+
+        <ul>
+          <li>Neither the <strong>Rocky Linux Project</strong> nor the
+          <strong>Rocky Enterprise Software Foundation</strong> have anything to
+          do with this website or its content.</li>
+          <li>The Rocky Linux Project nor the <strong>RESF</strong> have
+          "hacked" this webserver: This test page is included with the
+          distribution.</li>
+        </ul>
+        <p>For more information about Rocky Linux, please visit the
+          <a href="https://rockylinux.org/"><strong>Rocky Linux
+          website</strong></a>.
+        </p>
+        </div>
+      </div>
+      <div class='col-sm-12 col-md-6 col-md-6 col-md-offset-12'>
+        <div class='section'>
+         
+          <h2>I am the admin, what do I do?</h2>
+
+        <p>You may now add content to the webroot directory for your
+        software.</p>
+
+        <p><strong>For systems using the
+        <a href="https://httpd.apache.org/">Apache Webserver</strong></a>:
+        You can add content to the directory <code>/var/www/html/</code>.
+        Until you do so, people visiting your website will see this page. If
+        you would like this page to not be shown, follow the instructions in:
+        <code>/etc/httpd/conf.d/welcome.conf</code>.</p>
+
+        <p><strong>For systems using
+        <a href="https://nginx.org">Nginx</strong></a>:
+        You can add your content in a location of your
+        choice and edit the <code>root</code> configuration directive
+        in <code>/etc/nginx/nginx.conf</code>.</p>
+        
+        <div id="logos">
+          <a href="https://rockylinux.org/" id="rocky-poweredby"><img src="icons/poweredby.png" alt="[ Powered by Rocky Linux ]" /></a> <!-- Rocky -->
+          <img src="poweredby.png" /> <!-- webserver -->
+        </div>       
+      </div>
+      </div>
+      
+      <footer class="col-sm-12">
+      <a href="https://apache.org">Apache&trade;</a> is a registered trademark of <a href="https://apache.org">the Apache Software Foundation</a> in the United States and/or other countries.<br />
+      <a href="https://nginx.org">NGINX&trade;</a> is a registered trademark of <a href="https://">F5 Networks, Inc.</a>.
+      </footer>
+      
+  </body>
+</html>
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ curl -i http://127.0.0
+[?2004lHTTP/1.1 200 OK
+[1mServer[0m: nginx/1.20.1
+[1mDate[0m: Fri, 25 Dec 2026 14:35:30 GMT
+[1mContent-Type[0m: text/html
+[1mContent-Length[0m: 7620
+[1mLast-Modified[0m: Fri, 12 Dec 2025 19:34:58 GMT
+[1mConnection[0m: keep-alive
+[1mETag[0m: "693c6e62-1dc4"
+[1mAccept-Ranges[0m: bytes
+
+<!doctype html>
+<html>
+  <head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>HTTP Server Test Page powered by: Rocky Linux</title>
+    <style type="text/css">
+      /*<![CDATA[*/
+      
+      html {
+        height: 100%;
+        width: 100%;
+      }  
+        body {
+  background: rgb(20,72,50);
+  background: -moz-linear-gradient(180deg, rgba(23,43,70,1) 30%, rgba(0,0,0,1) 90%)  ;
+  background: -webkit-linear-gradient(180deg, rgba(23,43,70,1) 30%, rgba(0,0,0,1) 90%) ;
+  background: linear-gradient(180deg, rgba(23,43,70,1) 30%, rgba(0,0,0,1) 90%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#3c6eb4",endColorstr="#3c95b4",GradientType=1); 
+        color: white;
+        font-size: 0.9em;
+        font-weight: 400;
+        font-family: 'Montserrat', sans-serif;
+        margin: 0;
+        padding: 10em 6em 10em 6em;
+        box-sizing: border-box;      
+        
+      }
+
+   
+  h1 {
+    text-align: center;
+    margin: 0;
+    padding: 0.6em 2em 0.4em;
+    color: #fff;
+    font-weight: bold;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2em;
+  }
+  h1 strong {
+    font-weight: bolder;
+    font-family: 'Montserrat', sans-serif;
+  }
+  h2 {
+    font-size: 1.5em;
+    font-weight:bold;
+  }
+  
+  .title {
+    border: 1px solid black;
+    font-weight: bold;
+    position: relative;
+    float: right;
+    width: 150px;
+    text-align: center;
+    padding: 10px 0 10px 0;
+    margin-top: 0;
+  }
+  
+  .description {
+    padding: 45px 10px 5px 10px;
+    clear: right;
+    padding: 15px;
+  }
+  
+  .section {
+    padding-left: 3%;
+   margin-bottom: 10px;
+  }
+  
+  img {
+  
+    padding: 2px;
+    margin: 2px;
+  }
+  a:hover img {
+    padding: 2px;
+    margin: 2px;
+  }
+
+  :link {
+    color: rgb(199, 252, 77);
+    text-shadow:
+  }
+  :visited {
+    color: rgb(122, 206, 255);
+  }
+  a:hover {
+    color: rgb(16, 44, 122);
+  }
+  .row {
+    width: 100%;
+    padding: 0 10px 0 10px;
+  }
+  
+  footer {
+    padding-top: 6em;
+    margin-bottom: 6em;
+    text-align: center;
+    font-size: xx-small;
+    overflow:hidden;
+    clear: both;
+  }
+ 
+  .summary {
+    font-size: 140%;
+    text-align: center;
+  }
+
+  #rocky-poweredby img {
+    margin-left: -10px;
+  }
+
+  #logos img {
+    vertical-align: top;
+  }
+  
+  /* Desktop  View Options */
+ 
+  @media (min-width: 768px)  {
+  
+    body {
+      padding: 10em 20% !important;
+    }
+    
+    .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6,
+    .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12 {
+      float: left;
+    }
+  
+    .col-md-1 {
+      width: 8.33%;
+    }
+    .col-md-2 {
+      width: 16.66%;
+    }
+    .col-md-3 {
+      width: 25%;
+    }
+    .col-md-4 {
+      width: 33%;
+    }
+    .col-md-5 {
+      width: 41.66%;
+    }
+    .col-md-6 {
+      border-left:3px ;
+      width: 50%;
+      
+
+    }
+    .col-md-7 {
+      width: 58.33%;
+    }
+    .col-md-8 {
+      width: 66.66%;
+    }
+    .col-md-9 {
+      width: 74.99%;
+    }
+    .col-md-10 {
+      width: 83.33%;
+    }
+    .col-md-11 {
+      width: 91.66%;
+    }
+    .col-md-12 {
+      width: 100%;
+    }
+  }
+  
+  /* Mobile View Options */
+  @media (max-width: 767px) {
+    .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+      float: left;
+    }
+  
+    .col-sm-1 {
+      width: 8.33%;
+    }
+    .col-sm-2 {
+      width: 16.66%;
+    }
+    .col-sm-3 {
+      width: 25%;
+    }
+    .col-sm-4 {
+      width: 33%;
+    }
+    .col-sm-5 {
+      width: 41.66%;
+    }
+    .col-sm-6 {
+      width: 50%;
+    }
+    .col-sm-7 {
+      width: 58.33%;
+    }
+    .col-sm-8 {
+      width: 66.66%;
+    }
+    .col-sm-9 {
+      width: 74.99%;
+    }
+    .col-sm-10 {
+      width: 83.33%;
+    }
+    .col-sm-11 {
+      width: 91.66%;
+    }
+    .col-sm-12 {
+      width: 100%;
+    }
+    h1 {
+      padding: 0 !important;
+    }
+  }
+        
+  
+  </style>
+  </head>
+  <body>
+    <h1>HTTP Server <strong>Test Page</strong></h1>
+
+    <div class='row'>
+    
+      <div class='col-sm-12 col-md-6 col-md-6 '></div>
+          <p class="summary">This page is used to test the proper operation of
+            an HTTP server after it has been installed on a Rocky Linux system.
+            If you can read this page, it means that the software is working
+            correctly.</p>
+      </div>
+      
+      <div class='col-sm-12 col-md-6 col-md-6 col-md-offset-12'>
+     
+       
+        <div class='section'>
+          <h2>Just visiting?</h2>
+
+          <p>This website you are visiting is either experiencing problems or
+          could be going through maintenance.</p>
+
+          <p>If you would like the let the administrators of this website know
+          that you've seen this page instead of the page you've expected, you
+          should send them an email. In general, mail sent to the name
+          "webmaster" and directed to the website's domain should reach the
+          appropriate person.</p>
+
+          <p>The most common email address to send to is:
+          <strong>"webmaster@example.com"</strong></p>
+    
+          <h2>Note:</h2>
+          <p>The Rocky Linux distribution is a stable and reproduceable platform
+          based on the sources of Red Hat Enterprise Linux (RHEL). With this in
+          mind, please understand that:
+
+        <ul>
+          <li>Neither the <strong>Rocky Linux Project</strong> nor the
+          <strong>Rocky Enterprise Software Foundation</strong> have anything to
+          do with this website or its content.</li>
+          <li>The Rocky Linux Project nor the <strong>RESF</strong> have
+          "hacked" this webserver: This test page is included with the
+          distribution.</li>
+        </ul>
+        <p>For more information about Rocky Linux, please visit the
+          <a href="https://rockylinux.org/"><strong>Rocky Linux
+          website</strong></a>.
+        </p>
+        </div>
+      </div>
+      <div class='col-sm-12 col-md-6 col-md-6 col-md-offset-12'>
+        <div class='section'>
+         
+          <h2>I am the admin, what do I do?</h2>
+
+        <p>You may now add content to the webroot directory for your
+        software.</p>
+
+        <p><strong>For systems using the
+        <a href="https://httpd.apache.org/">Apache Webserver</strong></a>:
+        You can add content to the directory <code>/var/www/html/</code>.
+        Until you do so, people visiting your website will see this page. If
+        you would like this page to not be shown, follow the instructions in:
+        <code>/etc/httpd/conf.d/welcome.conf</code>.</p>
+
+        <p><strong>For systems using
+        <a href="https://nginx.org">Nginx</strong></a>:
+        You can add your content in a location of your
+        choice and edit the <code>root</code> configuration directive
+        in <code>/etc/nginx/nginx.conf</code>.</p>
+        
+        <div id="logos">
+          <a href="https://rockylinux.org/" id="rocky-poweredby"><img src="icons/poweredby.png" alt="[ Powered by Rocky Linux ]" /></a> <!-- Rocky -->
+          <img src="poweredby.png" /> <!-- webserver -->
+        </div>       
+      </div>
+      </div>
+      
+      <footer class="col-sm-12">
+      <a href="https://apache.org">Apache&trade;</a> is a registered trademark of <a href="https://apache.org">the Apache Software Foundation</a> in the United States and/or other countries.<br />
+      <a href="https://nginx.org">NGINX&trade;</a> is a registered trademark of <a href="https://">F5 Networks, Inc.</a>.
+      </footer>
+      
+  </body>
+</html>
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ curl -i http://127.0.0
+[?2004lHTTP/1.1 200 OK
+[1mServer[0m: nginx/1.20.1
+[1mDate[0m: Fri, 25 Dec 2026 14:36:29 GMT
+[1mContent-Type[0m: text/html
+[1mContent-Length[0m: 7620
+[1mLast-Modified[0m: Fri, 12 Dec 2025 19:34:58 GMT
+[1mConnection[0m: keep-alive
+[1mETag[0m: "693c6e62-1dc4"
+[1mAccept-Ranges[0m: bytes
+
+<!doctype html>
+<html>
+  <head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>HTTP Server Test Page powered by: Rocky Linux</title>
+    <style type="text/css">
+      /*<![CDATA[*/
+      
+      html {
+        height: 100%;
+        width: 100%;
+      }  
+        body {
+  background: rgb(20,72,50);
+  background: -moz-linear-gradient(180deg, rgba(23,43,70,1) 30%, rgba(0,0,0,1) 90%)  ;
+  background: -webkit-linear-gradient(180deg, rgba(23,43,70,1) 30%, rgba(0,0,0,1) 90%) ;
+  background: linear-gradient(180deg, rgba(23,43,70,1) 30%, rgba(0,0,0,1) 90%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#3c6eb4",endColorstr="#3c95b4",GradientType=1); 
+        color: white;
+        font-size: 0.9em;
+        font-weight: 400;
+        font-family: 'Montserrat', sans-serif;
+        margin: 0;
+        padding: 10em 6em 10em 6em;
+        box-sizing: border-box;      
+        
+      }
+
+   
+  h1 {
+    text-align: center;
+    margin: 0;
+    padding: 0.6em 2em 0.4em;
+    color: #fff;
+    font-weight: bold;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2em;
+  }
+  h1 strong {
+    font-weight: bolder;
+    font-family: 'Montserrat', sans-serif;
+  }
+  h2 {
+    font-size: 1.5em;
+    font-weight:bold;
+  }
+  
+  .title {
+    border: 1px solid black;
+    font-weight: bold;
+    position: relative;
+    float: right;
+    width: 150px;
+    text-align: center;
+    padding: 10px 0 10px 0;
+    margin-top: 0;
+  }
+  
+  .description {
+    padding: 45px 10px 5px 10px;
+    clear: right;
+    padding: 15px;
+  }
+  
+  .section {
+    padding-left: 3%;
+   margin-bottom: 10px;
+  }
+  
+  img {
+  
+    padding: 2px;
+    margin: 2px;
+  }
+  a:hover img {
+    padding: 2px;
+    margin: 2px;
+  }
+
+  :link {
+    color: rgb(199, 252, 77);
+    text-shadow:
+  }
+  :visited {
+    color: rgb(122, 206, 255);
+  }
+  a:hover {
+    color: rgb(16, 44, 122);
+  }
+  .row {
+    width: 100%;
+    padding: 0 10px 0 10px;
+  }
+  
+  footer {
+    padding-top: 6em;
+    margin-bottom: 6em;
+    text-align: center;
+    font-size: xx-small;
+    overflow:hidden;
+    clear: both;
+  }
+ 
+  .summary {
+    font-size: 140%;
+    text-align: center;
+  }
+
+  #rocky-poweredby img {
+    margin-left: -10px;
+  }
+
+  #logos img {
+    vertical-align: top;
+  }
+  
+  /* Desktop  View Options */
+ 
+  @media (min-width: 768px)  {
+  
+    body {
+      padding: 10em 20% !important;
+    }
+    
+    .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6,
+    .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12 {
+      float: left;
+    }
+  
+    .col-md-1 {
+      width: 8.33%;
+    }
+    .col-md-2 {
+      width: 16.66%;
+    }
+    .col-md-3 {
+      width: 25%;
+    }
+    .col-md-4 {
+      width: 33%;
+    }
+    .col-md-5 {
+      width: 41.66%;
+    }
+    .col-md-6 {
+      border-left:3px ;
+      width: 50%;
+      
+
+    }
+    .col-md-7 {
+      width: 58.33%;
+    }
+    .col-md-8 {
+      width: 66.66%;
+    }
+    .col-md-9 {
+      width: 74.99%;
+    }
+    .col-md-10 {
+      width: 83.33%;
+    }
+    .col-md-11 {
+      width: 91.66%;
+    }
+    .col-md-12 {
+      width: 100%;
+    }
+  }
+  
+  /* Mobile View Options */
+  @media (max-width: 767px) {
+    .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+      float: left;
+    }
+  
+    .col-sm-1 {
+      width: 8.33%;
+    }
+    .col-sm-2 {
+      width: 16.66%;
+    }
+    .col-sm-3 {
+      width: 25%;
+    }
+    .col-sm-4 {
+      width: 33%;
+    }
+    .col-sm-5 {
+      width: 41.66%;
+    }
+    .col-sm-6 {
+      width: 50%;
+    }
+    .col-sm-7 {
+      width: 58.33%;
+    }
+    .col-sm-8 {
+      width: 66.66%;
+    }
+    .col-sm-9 {
+      width: 74.99%;
+    }
+    .col-sm-10 {
+      width: 83.33%;
+    }
+    .col-sm-11 {
+      width: 91.66%;
+    }
+    .col-sm-12 {
+      width: 100%;
+    }
+    h1 {
+      padding: 0 !important;
+    }
+  }
+        
+  
+  </style>
+  </head>
+  <body>
+    <h1>HTTP Server <strong>Test Page</strong></h1>
+
+    <div class='row'>
+    
+      <div class='col-sm-12 col-md-6 col-md-6 '></div>
+          <p class="summary">This page is used to test the proper operation of
+            an HTTP server after it has been installed on a Rocky Linux system.
+            If you can read this page, it means that the software is working
+            correctly.</p>
+      </div>
+      
+      <div class='col-sm-12 col-md-6 col-md-6 col-md-offset-12'>
+     
+       
+        <div class='section'>
+          <h2>Just visiting?</h2>
+
+          <p>This website you are visiting is either experiencing problems or
+          could be going through maintenance.</p>
+
+          <p>If you would like the let the administrators of this website know
+          that you've seen this page instead of the page you've expected, you
+          should send them an email. In general, mail sent to the name
+          "webmaster" and directed to the website's domain should reach the
+          appropriate person.</p>
+
+          <p>The most common email address to send to is:
+          <strong>"webmaster@example.com"</strong></p>
+    
+          <h2>Note:</h2>
+          <p>The Rocky Linux distribution is a stable and reproduceable platform
+          based on the sources of Red Hat Enterprise Linux (RHEL). With this in
+          mind, please understand that:
+
+        <ul>
+          <li>Neither the <strong>Rocky Linux Project</strong> nor the
+          <strong>Rocky Enterprise Software Foundation</strong> have anything to
+          do with this website or its content.</li>
+          <li>The Rocky Linux Project nor the <strong>RESF</strong> have
+          "hacked" this webserver: This test page is included with the
+          distribution.</li>
+        </ul>
+        <p>For more information about Rocky Linux, please visit the
+          <a href="https://rockylinux.org/"><strong>Rocky Linux
+          website</strong></a>.
+        </p>
+        </div>
+      </div>
+      <div class='col-sm-12 col-md-6 col-md-6 col-md-offset-12'>
+        <div class='section'>
+         
+          <h2>I am the admin, what do I do?</h2>
+
+        <p>You may now add content to the webroot directory for your
+        software.</p>
+
+        <p><strong>For systems using the
+        <a href="https://httpd.apache.org/">Apache Webserver</strong></a>:
+        You can add content to the directory <code>/var/www/html/</code>.
+        Until you do so, people visiting your website will see this page. If
+        you would like this page to not be shown, follow the instructions in:
+        <code>/etc/httpd/conf.d/welcome.conf</code>.</p>
+
+        <p><strong>For systems using
+        <a href="https://nginx.org">Nginx</strong></a>:
+        You can add your content in a location of your
+        choice and edit the <code>root</code> configuration directive
+        in <code>/etc/nginx/nginx.conf</code>.</p>
+        
+        <div id="logos">
+          <a href="https://rockylinux.org/" id="rocky-poweredby"><img src="icons/poweredby.png" alt="[ Powered by Rocky Linux ]" /></a> <!-- Rocky -->
+          <img src="poweredby.png" /> <!-- webserver -->
+        </div>       
+      </div>
+      </div>
+      
+      <footer class="col-sm-12">
+      <a href="https://apache.org">Apache&trade;</a> is a registered trademark of <a href="https://apache.org">the Apache Software Foundation</a> in the United States and/or other countries.<br />
+      <a href="https://nginx.org">NGINX&trade;</a> is a registered trademark of <a href="https://">F5 Networks, Inc.</a>.
+      </footer>
+      
+  </body>
+</html>
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ [7mcurl -i http://localhost:8080/[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccurl -i http://localhost:8080/
+[A
+[?2004lHTTP/1.1 200 OK
+[1mServer[0m: nginx/1.20.1
+[1mDate[0m: Fri, 25 Dec 2026 14:36:31 GMT
+[1mContent-Type[0m: text/html
+[1mContent-Length[0m: 17
+[1mLast-Modified[0m: Fri, 25 Dec 2026 14:13:53 GMT
+[1mConnection[0m: keep-alive
+[1mETag[0m: "6b2e7a21-11"
+[1mAccept-Ranges[0m: bytes
+
+R16 SELinux Test
+]0;rocky@localhost:~/labex-work/R16[?2004h[rocky@localhost R16]$ exit
+[?2004lexit
+
+Script done on 2026-12-25 20:11:33+05:30 [COMMAND_EXIT_CODE="0"]
