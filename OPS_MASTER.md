@@ -32,6 +32,7 @@
 4. **End of Every Lab:** Give the trainee (a) the updated 6-line `RESUME HERE` block, (b) 1 short runbook line (`symptom -> command -> fix`), and (c) plain `git add / commit / push` commands.
 5. **Scope Guard:** Do NOT add Docker, Kubernetes, Terraform, or CI/CD until all 36 core labs below are done.
 6. **Zero-Script Proof Rule:** Never generate verify.sh or checks.txt. Every lab has only README.md + output/ (clean copy-pasted terminal output and/or screenshots from the trainee's own run). Only real commands executed by the trainee go into the repo.
+7. **Humanised & Minimal Docs Rule:** Keep all runbook lines, READMEs, and incident/RCA reports short, plain-English, and humanised—no robotic filler, bloated templates, or corporate jargon.
 
 ---
 
@@ -74,9 +75,9 @@
 ---
 
 ## 5. REAL INCIDENTS & RUNBOOK LOG (Keep Short)
-- **G01:** Local identity set after commit -> Author/Committer mismatch -> Redid with `git config --local` first.
-- **G05:** Reverted instead of amending -> Soft reset left deletion -> `git restore` + `--amend`.
-- **G06:** `git stash pop` `UU` conflict -> Kept both lines, removed markers, `git add`.
-- **L01:** `df-h` / `rpm =v` typos + `firewall-cmd` non-root polkit denial (expected).
-- **L07:** Intentional `Permission denied` fixed via `chmod u+r` (400) / `chmod u+x` (744).
-- **L11:** `cd l11` case error; `grep error` missed `ERROR`/`CRITICAL` -> use `grep -iEn`.
+- **G01:** Committed before setting local Git user -> Author didn't match -> Set `git config --local` first and redid commit.
+- **G05:** Used `git revert` instead of `--amend`, then soft-reset left a deleted file -> Restored file and amended cleanly.
+- **G06:** `git stash pop` hit a `UU` merge conflict -> Kept both lines, stripped conflict markers, staged with `git add`.
+- **L01:** Typed `df-h` and `rpm =v`; `firewall-cmd` denied non-root user -> Fixed flag spacing; polkit denial was expected.
+- **L07:** Hit `Permission denied` on locked files -> Restored least-privilege access (`chmod 400` read-only, `chmod 744` script).
+- **L11:** Plain `grep "error"` missed uppercase `ERROR`/`CRITICAL` -> Used `grep -iEn "error|critical" app.log` + `awk` count. *(RCA: None — clean run)*
