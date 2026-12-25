@@ -1,0 +1,17 @@
+.env
+.env.*
+*.pem
+*.key
+id_rsa
+id_ed25519
+__pycache__/
+*.pyc
+*.log
+*.tmp
+*.qcow2
+*.iso
+*.vmdk
+*.ova
+.DS_Store
+*.swp
+.freebuff/
