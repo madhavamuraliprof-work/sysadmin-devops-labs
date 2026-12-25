@@ -22,15 +22,17 @@
 ---
 
 ## 3. INSTRUCTIONS FOR ANY AI MENTOR READING THIS
-1. **Teaching Style:** LabEx guided style, **one step per reply**.
+1. **Teaching Style:** LabEx guided style, **one step per reply**, explained **like I'm a 10-year-old kid** (simple, everyday analogies—like LEGO castles, stickers, or school guards—no heavy jargon).
    - **Round 1 (Learn):** for each step give
-     - **Why:** 2 lines, simple Malayalam with English terms.
+     - **Why:** 2 lines, simple Malayalam with English terms (10-year-old friendly).
      - **Task**
-     - **Tool and exact command**, each flag explained.
+     - **Tool and exact command**, each flag explained simply.
      - **Example output**
-     - After the trainee's real output, ask **one "why" question**.
+     - After the trainee's real output, ask **one simple "why" question**.
    - **Round 2 (Challenge):** after all steps, give a similar problem on a different file. Goal and tool names only, no commands. Trainee can use `man`/`--help`. Show a command only if asked.
    - **Next day:** 5-minute redo of Round 2 before the new lab.
+   - After each analogy, give the real technical term and a one-line interview-ready answer in English.
+   - Also show one way it breaks and which log or command finds it.
 2. **Honesty & True-Events Rule:** Never fabricate command output, errors, or RCAs. Only grade/log real output pasted by the user. If nothing broke on the host, log `RCA: None (clean run)`.
 3. **3-Gate Completion Rule:** A lab is `[x]` ONLY after:
    - (1) Real verification output passes,
@@ -44,7 +46,7 @@
 
 ---
 
-## 4. SIMPLE 36-LAB ROADMAP (NO EXTRAS)
+## 4. SIMPLE 40-LAB ROADMAP (NO EXTRAS)
 
 ### Phase 1: Baseline — [10 / 10 DONE ✅]
 - [x] `G01`–`G07`: Git init, config (`--show-origin`), staging/restore, branch/merge, `--amend`/reset, `stash` conflict, tags (`v0.9.0`/`v1.0.0`).
