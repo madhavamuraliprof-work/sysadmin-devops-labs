@@ -1,0 +1,53 @@
+Script started on 2026-12-25 20:47:23+05:30 [TERM="xterm-256color" TTY="/dev/pts/2" COLUMNS="135" LINES="32"]
+                                                                                                                                       ]0;kali@kali: ~/labex-work/Git[0m[27m[24m[J[32m┌──([1m[32m[34mkali㉿kali[0m[34m[32m)-[[1m[32m[39m~/labex-work/Git[0m[32m]
+└─[1m[32m[34m$[0m[34m[39m [K[?1h=[?2004hgit --no-pager log --graph --all --date=short --format='%h %ad %an <%ae> %d %s'
+git --no-pager tag -n[K
+git --no-pager reflog --date=short[K
+git config --show-origin user.email[K
+exit[K[4A[36mg[36mi[36mt[39m [32m-[32m-[32mn[32mo[32m-[32mp[32ma[32mg[32me[32mr[39m[5C[32m-[32m-[32mg[32mr[32ma[32mp[32mh[39m [32m-[32m-[32ma[32ml[32ml[39m [32m-[32m-[32md[32ma[32mt[32me[32m=[32ms[32mh[32mo[32mr[32mt[39m [32m-[32m-[32mf[32mo[32mr[32mm[32ma[32mt[32m=[33m'[33m%[33mh[33m [33m%[33ma[33md[33m [33m%[33ma[33mn[33m [33m<[33m%[33ma[33me[33m>[33m [33m%[33md[33m [33m%[33ms[33m'[39m[1B[36mg[36mi[36mt[39m [32m-[32m-[32mn[32mo[32m-[32mp[32ma[32mg[32me[32mr[39m[5C[32m-[32mn[39m[1B[36mg[36mi[36mt[39m [32m-[32m-[32mn[32mo[32m-[32mp[32ma[32mg[32me[32mr[39m[8C[32m-[32m-[32md[32ma[32mt[32me[32m=[32ms[32mh[32mo[32mr[32mt[39m[1B[36mg[36mi[36mt[39m[8C[32m-[32m-[32ms[32mh[32mo[32mw[32m-[32mo[32mr[32mi[32mg[32mi[32mn[39m[1B[36me[36mx[36mi[36mt[39m[?1l>[?2004l
+* 93e1656 2026-12-22 Madhavamurali <madhav-prof@gmail.com>  (HEAD -> master, tag: v1.0.0) added nginx status
+* 015faea 2026-12-22 Madhavamurali <madhav-prof@gmail.com>  (tag: v0.9.0)  logs checking  incident report fixed
+* a4d5e9d 2026-12-22 Madhavamurali <madhav-prof@gmail.com>  (tag: v0.8.0) ports and process incident report
+* cc94e78 2026-12-21 Madhavamurali <madhav-prof@gmail.com>  (tag: v0.7.0, fix-incident-note) redo new safety branch for testing is created with sample incident
+* 0f9dfc5 2026-12-21 Madhavamurali <madhav-prof@gmail.com>  new safety branch for testing is created with sample incident
+* 9ca826c 2026-12-19 Madhavamurali <madhav-prof@gmail.com>  git 1 is done
+v0.7.0          branch for testing
+v0.8.0          ports and process incident report
+v0.9.0           logs checking  incident report fixed
+v1.0.0          hotfix
+[33m93e1656[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;33mtag: [m[1;33mv1.0.0[m[33m)[m HEAD@{2026-12-22}: commit: added nginx status
+[33m015faea[m[33m ([m[1;33mtag: [m[1;33mv0.9.0[m[33m)[m HEAD@{2026-12-22}: reset: moving to HEAD
+[33m015faea[m[33m ([m[1;33mtag: [m[1;33mv0.9.0[m[33m)[m HEAD@{2026-12-22}: reset: moving to 015faea
+[33m0bea344[m HEAD@{2026-12-22}: commit: added nginx status
+[33m015faea[m[33m ([m[1;33mtag: [m[1;33mv0.9.0[m[33m)[m HEAD@{2026-12-22}: reset: moving to HEAD
+[33m015faea[m[33m ([m[1;33mtag: [m[1;33mv0.9.0[m[33m)[m HEAD@{2026-12-22}: reset: moving to 015faea
+[33me5250f0[m HEAD@{2026-12-22}: commit: added nginc status
+[33m015faea[m[33m ([m[1;33mtag: [m[1;33mv0.9.0[m[33m)[m HEAD@{2026-12-22}: reset: moving to HEAD
+[33m015faea[m[33m ([m[1;33mtag: [m[1;33mv0.9.0[m[33m)[m HEAD@{2026-12-22}: reset: moving to 015faea
+[33m015faea[m[33m ([m[1;33mtag: [m[1;33mv0.9.0[m[33m)[m HEAD@{2026-12-22}: reset: moving to 015faea
+[33mde9baf5[m HEAD@{2026-12-22}: reset: moving to de9baf5
+[33m11f69f1[m HEAD@{2026-12-22}: commit: added nginc status
+[33mde9baf5[m HEAD@{2026-12-22}: reset: moving to HEAD
+[33mde9baf5[m HEAD@{2026-12-22}: commit (amend): added test2 correct
+[33m7bd3d50[m HEAD@{2026-12-22}: commit: added test2 faulty
+[33m8c3c356[m HEAD@{2026-12-22}: commit: added test1
+[33m015faea[m[33m ([m[1;33mtag: [m[1;33mv0.9.0[m[33m)[m HEAD@{2026-12-22}: commit (amend): logs checking incident report fixed
+[33m42905da[m HEAD@{2026-12-22}: reset: moving to 42905da
+[33me59a4eb[m HEAD@{2026-12-22}: reset: moving to e59a4eb
+[33me59a4eb[m HEAD@{2026-12-22}: reset: moving to e59a4eb
+[33me59a4eb[m HEAD@{2026-12-22}: commit (amend): Revert "logs checking incident report added"
+[33mc8ab6c4[m HEAD@{2026-12-22}: revert: Revert "added logs checking incident report"
+[33m42905da[m HEAD@{2026-12-22}: commit: added logs checking incident report
+[33ma4d5e9d[m[33m ([m[1;33mtag: [m[1;33mv0.8.0[m[33m)[m HEAD@{2026-12-22}: commit: ports and process incident report
+[33mcc94e78[m[33m ([m[1;33mtag: [m[1;33mv0.7.0[m[33m, [m[1;32mfix-incident-note[m[33m)[m HEAD@{2026-12-21}: merge fix-incident-note: Fast-forward
+[33m0f9dfc5[m HEAD@{2026-12-21}: checkout: moving from fix-incident-note to master
+[33mcc94e78[m[33m ([m[1;33mtag: [m[1;33mv0.7.0[m[33m, [m[1;32mfix-incident-note[m[33m)[m HEAD@{2026-12-21}: commit: redo new safety branch for testing is created with sample incident
+[33m0f9dfc5[m HEAD@{2026-12-21}: checkout: moving from master to fix-incident-note
+[33m0f9dfc5[m HEAD@{2026-12-21}: merge fix-incident-note: Fast-forward
+[33m9ca826c[m HEAD@{2026-12-21}: checkout: moving from fix-incident-note to master
+[33m0f9dfc5[m HEAD@{2026-12-21}: commit: new safety branch for testing is created with sample incident
+[33m9ca826c[m HEAD@{2026-12-21}: checkout: moving from master to fix-incident-note
+[33m9ca826c[m HEAD@{2026-12-19}: commit (initial): git 1 is done
+file:.git/config	madhav-prof@gmail.com
+
+Script done on 2026-12-25 20:47:31+05:30 [COMMAND_EXIT_CODE="0"]
