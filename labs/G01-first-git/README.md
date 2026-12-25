@@ -40,4 +40,4 @@ Raw output: `output/verify-script-2026-12-19.txt`.
 - [x] Checks written
 - [x] Dated output saved
 - [x] Three questions answered
-- [x] Redone alone (trainee confirmed)
+- [x] Redone alone (I confirmed it)

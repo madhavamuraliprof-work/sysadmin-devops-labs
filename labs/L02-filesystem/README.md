@@ -9,7 +9,7 @@ Date: 2026-12-23   Distro: Rocky Linux 9.9 (Blue Onyx) VM @ 192.168.116.133   Ho
 - Notice how the interactive prompt reflects the current directory; no sudo, no file changes, `~/labex-work/Git` untouched.
 
 ## What actually happened (observed 2026-12-23)
-- Trainee recorded their own SSH terminal (`pts/0`) with `script` from 22:35:57 to 22:39:14 IST: `output/filesystem-2026-12-23.txt` (1,641 B on Rocky, copied read-only into this lab folder).
+- I recorded my SSH terminal (`pts/0`) with `script` from 22:35:57 to 22:39:14 IST: `output/filesystem-2026-12-23.txt` (1,641 B on Rocky, copied read-only into this lab folder).
 - Commands run: `pwd`, `cd ..`, `cd`, `ls`, `ls -a`, `cd ..`, `ls`, `cd rocky/`, `pwd`, `cd ..`, `pwd`, `cd rocky/`, `pwd`, `cd /home/rocky/`, `pwd`, `exit`.
 - Facts shown: `pwd` → `/home/rocky`; plain `ls` → `L01-orientation-2026-12-23.txt`, `L02-filesystem-2026-12-23.txt`; `ls -a` → `.`, `..`, `.bash_history`, `.bash_logout`, `.bash_profile`, `.bashrc`, `.lesshst`, `.ssh` plus the two captures; `cd ..` + `pwd` → `/home`, where `ls` showed `rocky`; relative `cd rocky/` → `/home/rocky`; absolute `cd /home/rocky/` → `/home/rocky`.
 - The prompt changed from `[rocky@localhost ~]$` in `/home/rocky` to `[rocky@localhost home]$` in `/home` and back to `~` in home — it tracks the current directory.
@@ -32,4 +32,4 @@ Raw session output: `output/filesystem-2026-12-23.txt`.
 - [x] Verifier fails on broken state, passes on fixed one
 - [x] Dated output saved
 - [x] Three questions answered
-- [x] Redone alone (trainee confirmed)
+- [x] Redone alone (I confirmed it)

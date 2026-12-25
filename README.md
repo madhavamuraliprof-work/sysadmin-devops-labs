@@ -1,6 +1,6 @@
 # SysAdmin & NOC Operations Lab
 
-Hands-on Linux System Administration, NOC Triage, and Incident RCA lab built on a 2-node virtual testbed (**Rocky Linux 9.9** + **Kali Linux**).
+I built this hands-on Linux System Administration, NOC Triage, and Incident RCA lab on a 2-node virtual testbed (**Rocky Linux 9.9** + **Kali Linux**).
 
 ## Topology
 ```text
@@ -9,8 +9,8 @@ Hands-on Linux System Administration, NOC Triage, and Incident RCA lab built on 
 ```
 
 ## Proof & Verification
-Every completed lab in `labs/` has only `README.md` and raw dated terminal output (or screenshots) in `output/`, plus real break/fix notes in `INCIDENT_NOTES.md` and `RUNBOOKS.md`.
+Each completed lab in `labs/` has only `README.md` and raw dated terminal output (or screenshots) in `output/`, plus my real break/fix notes in `INCIDENT_NOTES.md` and `RUNBOOKS.md`.
 
-**Zero-Script Proof Rule:** No `verify.sh`, `verify_lab.sh`, or `checks.txt` are generated. Only real commands executed by the trainee go into the repo.
+**Zero-Script Proof Rule:** I don't generate `verify.sh`, `verify_lab.sh`, or `checks.txt`. Only real commands I ran go into the repo.
 
-(AI was used only to format notes; all commands, debugging, and solo redos were executed manually.)
+(I used AI only to format notes; I ran all commands, debugging, and solo redos myself.)

@@ -16,4 +16,4 @@
 ## Quick Takeaway
 `mv` carries the old SELinux label along. An fcontext rule only stores the policy — `restorecon` is what actually relabels the files. A custom port like 8081 also needs `semanage port -a -t http_port_t -p tcp <port>` or nginx cannot bind.
 
-**Proof:** `output/R16-selinux-webroot-2026-12-25.txt` (raw `script` capture from the trainee's run).
+**Proof:** `output/R16-selinux-webroot-2026-12-25.txt` (raw `script` capture from my run).

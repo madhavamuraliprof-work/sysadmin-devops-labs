@@ -1,7 +1,7 @@
 # INCIDENT_NOTES
 
-Short RCAs (root cause analysis) for break/fix drills you actually ran.
-Add an entry only after the drill is completed.
+Short RCAs (root cause analysis) from break/fix drills I ran myself.
+I add an entry only after I finish the drill.
 
 ## Entries
 
@@ -37,15 +37,3 @@ Add an entry only after the drill is completed.
 - Verification: `labs/G06-pause-work-for-hotfix/output/verify-2026-12-22.txt`; final result 10 pass, 0 fail.
 - What I'd check first next time: `git status --short`, `git ls-files -u`, `git stash list`, and `cat incident-notes.md` right after popping; if a conflict appears, keep both lines and stage the file.
 - Source lab: G06
-
-## Template
-### <Incident title>
-- Date:
-- Symptom:
-- Impact:
-- Timeline:
-- Root cause:
-- Fix:
-- Verification:
-- What I'd check first next time:
-- Source lab: Gxx / Lxx / Dxx
