@@ -1,0 +1,7 @@
+Script started on 2026-12-23 21:54:50+05:30 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="71" LINES="32"]
+]0;rocky@localhost:~[?2004h[rocky@localhost ~]$ getenforce --[K[K
+[?2004lEnforcing
+]0;rocky@localhost:~[?2004h[rocky@localhost ~]$ exit
+[?2004lexit
+
+Script done on 2026-12-23 21:55:24+05:30 [COMMAND_EXIT_CODE="0"]

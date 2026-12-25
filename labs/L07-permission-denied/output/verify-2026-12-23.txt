@@ -1,0 +1,75 @@
+=== check of trainee's L07 script capture (22:51-23:03 IST, before README written) ===
+[PASS] Objective 1: real dated script capture
+       Script started on 2026-12-23 22:51:33+05:30 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="71" LINES="32"]
+[PASS] Objective 2: practice workspace created
+       labex-work/L07
+[PASS] Objective 3: mode bits inspected with ls -l
+       ----------. 1 rocky rocky 20 Dec 23 22:5
+[PASS] Objective 4: read denial reproduced
+       cat: ticket.txt: Permission denied
+[PASS] Objective 5: read bit restored
+       chmod on ticket.txt + cat printed note content
+[PASS] Objective 6: execute denial reproduced
+       ./check.sh: Permission denied
+[PASS] Objective 7: execute bit restored
+       chmod on check.sh + ./check.sh printed L07 OK
+[PASS] Objective 8: final modes readable/runnable, no sudo
+       ticket.txt=400 check.sh=744 sudo=0
+[PASS] Objective 9: G07 Git state untouched
+       HEAD=93e1656, staged df -h, ?? scratch.txt, tags v0.9.0/v1.0.0
+[PASS] Objective 10: dated raw session saved
+       permissions-2026-12-23.txt
+[FAIL] Objective 11: lab README written
+       missing or empty
+---
+RESULT: 10 pass, 1 fail
+=== final run after README written ===
+[PASS] Objective 1: real dated script capture
+       Script started on 2026-12-23 22:51:33+05:30 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="71" LINES="32"]
+[PASS] Objective 2: practice workspace created
+       labex-work/L07
+[PASS] Objective 3: mode bits inspected with ls -l
+       ----------. 1 rocky rocky 20 Dec 23 22:5
+[PASS] Objective 4: read denial reproduced
+       cat: ticket.txt: Permission denied
+[PASS] Objective 5: read bit restored
+       chmod on ticket.txt + cat printed note content
+[PASS] Objective 6: execute denial reproduced
+       ./check.sh: Permission denied
+[PASS] Objective 7: execute bit restored
+       chmod on check.sh + ./check.sh printed L07 OK
+[PASS] Objective 8: final modes readable/runnable, no sudo
+       ticket.txt=400 check.sh=744 sudo=0
+[PASS] Objective 9: G07 Git state untouched
+       HEAD=93e1656, staged df -h, ?? scratch.txt, tags v0.9.0/v1.0.0
+[PASS] Objective 10: dated raw session saved
+       permissions-2026-12-23.txt
+[PASS] Objective 11: lab README written
+       /home/kali/labex-work/sysadmin-devops-lab/labs/L07-permission-denied/README.md
+---
+RESULT: 11 pass, 0 fail
+=== final run after interview answers and checklist ===
+[PASS] Objective 1: real dated script capture
+       Script started on 2026-12-23 22:51:33+05:30 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="71" LINES="32"]
+[PASS] Objective 2: practice workspace created
+       labex-work/L07
+[PASS] Objective 3: mode bits inspected with ls -l
+       ----------. 1 rocky rocky 20 Dec 23 22:5
+[PASS] Objective 4: read denial reproduced
+       cat: ticket.txt: Permission denied
+[PASS] Objective 5: read bit restored
+       chmod on ticket.txt + cat printed note content
+[PASS] Objective 6: execute denial reproduced
+       ./check.sh: Permission denied
+[PASS] Objective 7: execute bit restored
+       chmod on check.sh + ./check.sh printed L07 OK
+[PASS] Objective 8: final modes readable/runnable, no sudo
+       ticket.txt=400 check.sh=744 sudo=0
+[PASS] Objective 9: G07 Git state untouched
+       HEAD=93e1656, staged df -h, ?? scratch.txt, tags v0.9.0/v1.0.0
+[PASS] Objective 10: dated raw session saved
+       permissions-2026-12-23.txt
+[PASS] Objective 11: lab README written
+       /home/kali/labex-work/sysadmin-devops-lab/labs/L07-permission-denied/README.md
+---
+RESULT: 11 pass, 0 fail

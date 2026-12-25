@@ -1,0 +1,40 @@
+# L01 checks (drafted by coach before the lab; review every line before you begin)
+# Read-only checks. Run from ~/labex-work/sysadmin-devops-lab/labs/L01-first-server/.
+# Remote host: rocky@192.168.116.133 (Rocky Linux 9.9, user rocky). No sudo.
+# Evidence: trainee records their own Rocky terminal session with script into
+# ~/L01-orientation-2026-12-23.txt; coach copies it to output/orientation-2026-12-23.txt
+# and runs verify_lab.sh read-only over SSH. Coach's separate checks-2026-12-23.txt is
+# supporting context, not proof of the trainee's run.
+
+# Objective 1 -> logged-in identity on Rocky
+ssh -o BatchMode=yes rocky@192.168.116.133 'id -un; id -u; printf "HOME=%s\n" "$HOME"'
+
+# Objective 2 -> hostname, OS release, kernel
+ssh -o BatchMode=yes rocky@192.168.116.133 'hostname; grep -E "^(NAME|VERSION|ID)=" /etc/os-release; uname -r'
+
+# Objective 3 -> current directory and date
+ssh -o BatchMode=yes rocky@192.168.116.133 'pwd; date +%F'
+
+# Objective 4 -> interactive Bash prompt format (user, host, directory, privilege char)
+ssh -tt -o BatchMode=yes rocky@192.168.116.133 'bash -ic "printf %s \"\$PS1\"" 2>/dev/null'
+
+# Objective 5 -> trainee's recorded Rocky session (copied into this lab folder)
+# Must show real --help/man output and one real syntax error message
+cat output/orientation-2026-12-23.txt output/orientation-selinux-2026-12-23.txt
+
+# Objective 6 -> read-only RHEL/RHCSA facts (no changes, no sudo)
+ssh -o BatchMode=yes rocky@192.168.116.133 'command -v dnf; command -v rpm; getenforce; firewall-cmd --state 2>&1 || true'
+# Note: firewall-cmd --state as rocky returns "Not Authorized(uid)" via polkit;
+# that is a real observation, not a failure, and L01 does not use sudo.
+
+# Objective 7 -> G07 working state in ~/labex-work/Git untouched
+git -C ~/labex-work/Git rev-parse HEAD
+git -C ~/labex-work/Git status --short
+git -C ~/labex-work/Git tag -l v0.9.0 v1.0.0
+git -C ~/labex-work/Git stash list
+
+# Objective 8 -> trainee's dated raw sessions saved in this lab folder
+ls -l output/orientation-2026-12-23.txt output/orientation-selinux-2026-12-23.txt
+
+# Objective 9 -> lab README written
+test -s README.md

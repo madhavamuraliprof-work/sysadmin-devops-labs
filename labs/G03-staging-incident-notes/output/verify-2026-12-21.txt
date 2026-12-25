@@ -1,0 +1,27 @@
+G03 raw checks — 2026-12-21
+=== git -C ~/labex-work/Git status --short ===
+A  incident-notes.md
+?? scratch.txt
+=== git -C ~/labex-work/Git status --porcelain=v1 ===
+A  incident-notes.md
+?? scratch.txt
+=== git -C ~/labex-work/Git diff --cached --stat ===
+ incident-notes.md | 2 ++
+ 1 file changed, 2 insertions(+)
+=== git -C ~/labex-work/Git diff --stat ===
+=== git -C ~/labex-work/Git diff --cached ===
+diff --git a/incident-notes.md b/incident-notes.md
+new file mode 100644
+index 0000000..dbcf4a4
+--- /dev/null
++++ b/incident-notes.md
+@@ -0,0 +1,2 @@
++17|12\26 if nginx fails: restart it using sudo systemctl start nginx ,also check logs using journalctl tail -n 15
++use uptime -p to view uptime in hours
+=== git -C ~/labex-work/Git log --oneline -3 ===
+9ca826c git 1 is done
+=== cat ~/labex-work/Git/incident-notes.md ===
+17|12\26 if nginx fails: restart it using sudo systemctl start nginx ,also check logs using journalctl tail -n 15
+use uptime -p to view uptime in hours
+=== cat ~/labex-work/Git/scratch.txt ===
+sdfsfsfs

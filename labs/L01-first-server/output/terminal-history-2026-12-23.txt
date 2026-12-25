@@ -1,0 +1,47 @@
+=== Rocky pts/0 SSH session history, flushed via 'history -a' at 2026-12-23 21:24:24 IST ===
+=== Read-only from /home/rocky/.bash_history; commands only, no captured outputs ===
+     1	ls
+     2	whoami
+     3	journalctl -n 6
+     4	ls /var/log/
+     5	whoami
+     6	exit
+     7	ls
+     8	whoami
+     9	uptime -p
+    10	sudo systemctl enable --now sshd
+    11	ip a
+    12	ip r
+    13	ss -tulnp
+    14	systemctl sshd status
+    15	systemctl status  sshd
+    16	ip -brief addr
+    17	ls
+    18	pwd
+    19	uptime -p
+    20	uptime 
+    21	whoami
+    22	uname -a
+    23	uname -r
+    24	pwd
+    25	ls
+    26	lsusb
+    27	free -h
+    28	df -h
+    29	man df -h
+    30	man free -h
+    31	man ls
+    32	ls -a
+    33	man free -h
+    34	man systemctl
+    35	systemctl status nginx
+    36	systemctl status sshd
+    37	systemctl status firewall
+    38	systemctl status firewalld
+    39	ls
+    40	scripts
+    41	ls
+    42	pwd
+    43	lscpu
+    44	man history 
+    45	history -a

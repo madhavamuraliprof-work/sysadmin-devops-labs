@@ -1,0 +1,26 @@
++ git -C /home/kali/labex-work/Git tag -l
+v0.9.0
+v1.0.0
++ git -C /home/kali/labex-work/Git cat-file -t v1.0.0
+tag
++ git -C /home/kali/labex-work/Git cat-file -t v0.9.0
+commit
++ git -C /home/kali/labex-work/Git rev-parse HEAD 'v1.0.0^{commit}' 'v0.9.0^{commit}'
+93e16569d766e4459163b45ce4f6e864b1745d1d
+93e16569d766e4459163b45ce4f6e864b1745d1d
+015faea1ba7e68b70d37140cf4d8ff5265e4cecf
++ git -C /home/kali/labex-work/Git for-each-ref '--format=%(objecttype)|%(taggername)|%(taggeremail)|%(taggerdate:short)|%(contents:subject)' refs/tags/v1.0.0
+tag|Madhavamurali|<madhav-prof@gmail.com>|2026-12-22|hotfix
++ git -C /home/kali/labex-work/Git tag -n99 -l v1.0.0 v0.9.0
+v0.9.0           logs checking  incident report fixed
+v1.0.0          hotfix
++ git -C /home/kali/labex-work/Git log '--format=%h %s' -3
+93e1656 added nginx status
+015faea  logs checking  incident report fixed
+a4d5e9d ports and process incident report
++ git -C /home/kali/labex-work/Git rev-list --count 015faea..HEAD
+1
++ git -C /home/kali/labex-work/Git status --short
+M  incident-notes.md
+?? scratch.txt
++ git -C /home/kali/labex-work/Git stash list

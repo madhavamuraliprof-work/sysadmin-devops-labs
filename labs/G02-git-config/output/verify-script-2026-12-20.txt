@@ -1,0 +1,10 @@
+[PASS] Objective 1: git repo exists
+       path=/home/kali/labex-work/Git
+[PASS] Objective 2: local identity configured
+       user.name=Madhavamurali user.email=madhav-prof@gmail.com
+[PASS] Objective 3: config source visible (show-origin)
+       local source found in .git/config
+[PASS] Objective 4: repo clean on a branch
+       branch=master
+---
+RESULT: 4 pass, 0 fail

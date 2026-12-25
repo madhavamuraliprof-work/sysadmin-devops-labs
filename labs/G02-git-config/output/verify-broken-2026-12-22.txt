@@ -1,0 +1,10 @@
+[PASS] Objective 1: git repo exists
+       path=/home/kali/labex-work/tmp-g02-broken
+[FAIL] Objective 2: local identity configured
+       user.name='' user.email=''
+[FAIL] Objective 3: config source visible (show-origin)
+       no local user.* source in show-origin output
+[PASS] Objective 4: repo clean on a branch
+       branch=master
+---
+RESULT: 2 pass, 2 fail

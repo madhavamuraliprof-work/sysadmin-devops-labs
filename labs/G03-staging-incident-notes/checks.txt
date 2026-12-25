@@ -1,0 +1,20 @@
+# G03 checks (written before starting the lab)
+# Read-only checks. Paths are explicit so they work from anywhere.
+
+# See the full status: staged vs unstaged vs untracked
+git -C ~/labex-work/Git status --short
+git -C ~/labex-work/Git status --porcelain=v1
+
+# What is in the staging area vs working tree
+git -C ~/labex-work/Git diff --cached --stat
+git -C ~/labex-work/Git diff --stat
+git -C ~/labex-work/Git diff --cached
+
+# Confirm no new commit was made
+git -C ~/labex-work/Git log --oneline -3
+
+# Confirm the note is a real incident note, not placeholder text
+cat ~/labex-work/Git/incident-notes.md
+
+# Confirm the scratch file is throwaway
+cat ~/labex-work/Git/scratch.txt

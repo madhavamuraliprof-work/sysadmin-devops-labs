@@ -1,0 +1,18 @@
+[PASS] Objective 1: switched back to master
+       branch=master
+[PASS] Objective 2: fix branch exists
+       fix-incident-note present
+[PASS] Objective 3: merged note on master
+       lines=3
+[PASS] Objective 4: fix merged into master
+       fix-incident-note is ancestor of master
+[PASS] Objective 5: scratch.txt untracked
+       ?? scratch.txt
+[PASS] Objective 6: working tree clean
+       no staged/unstaged tracked changes
+[PASS] Objective 7: dated output saved
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G04-branch-and-merge/output/verify-2026-12-21.txt
+[PASS] Objective 8: lab README written
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G04-branch-and-merge/README.md
+---
+RESULT: 8 pass, 0 fail

@@ -1,0 +1,23 @@
+=== broken state, before L02 run ===
+[FAIL] Objective 1: starting directory shown with pwd
+       need pwd and /home/rocky in /home/kali/labex-work/sysadmin-devops-lab/labs/L02-filesystem/output/filesystem-2026-12-23.txt
+[FAIL] Objective 2: plain listing with ls
+       need plain ls command and its output in /home/kali/labex-work/sysadmin-devops-lab/labs/L02-filesystem/output/filesystem-2026-12-23.txt
+[FAIL] Objective 3: hidden entries with ls -a
+       need ls -a and hidden entries in /home/kali/labex-work/sysadmin-devops-lab/labs/L02-filesystem/output/filesystem-2026-12-23.txt
+[FAIL] Objective 4: relative move up confirmed
+       need cd .. and /home in /home/kali/labex-work/sysadmin-devops-lab/labs/L02-filesystem/output/filesystem-2026-12-23.txt
+[FAIL] Objective 5: relative and absolute paths used
+       need cd rocky and cd /home/rocky in /home/kali/labex-work/sysadmin-devops-lab/labs/L02-filesystem/output/filesystem-2026-12-23.txt
+[FAIL] Objective 6: interactive prompt captured
+       prompt not found in /home/kali/labex-work/sysadmin-devops-lab/labs/L02-filesystem/output/filesystem-2026-12-23.txt
+[FAIL] Objective 7: real dated script capture
+       missing Script started / done headers in /home/kali/labex-work/sysadmin-devops-lab/labs/L02-filesystem/output/filesystem-2026-12-23.txt
+[PASS] Objective 8: G07 Git state untouched
+       HEAD=93e1656, staged df -h, ?? scratch.txt, tags v0.9.0/v1.0.0
+[FAIL] Objective 9: dated raw session saved
+       missing or empty: /home/kali/labex-work/sysadmin-devops-lab/labs/L02-filesystem/output/filesystem-2026-12-23.txt
+[FAIL] Objective 10: lab README written
+       missing or empty
+---
+RESULT: 1 pass, 9 fail

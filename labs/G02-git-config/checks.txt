@@ -1,0 +1,10 @@
+# G02 checks (written as plain commands)
+git -C ~/labex-work/Git branch --show-current
+git -C ~/labex-work/Git status --short
+git -C ~/labex-work/Git config --local --get user.name
+git -C ~/labex-work/Git config --local --get user.email
+git -C ~/labex-work/Git config --get user.name
+git -C ~/labex-work/Git config --get user.email
+git -C ~/labex-work/Git config --list --show-origin | grep user.
+git config --global --get user.name
+git config --global --get user.email

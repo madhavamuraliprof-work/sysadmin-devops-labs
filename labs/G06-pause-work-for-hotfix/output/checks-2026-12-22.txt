@@ -1,0 +1,43 @@
++ git -C /home/kali/labex-work/Git log '--format=%h %s' -4
+0bea344 added nginx status
+015faea  logs checking  incident report fixed
+a4d5e9d ports and process incident report
+cc94e78 redo new safety branch for testing is created with sample incident
++ git -C /home/kali/labex-work/Git show --stat '--format=%h %s' HEAD
+0bea344 added nginx status
+
+ incident-notes.md | 1 +
+ 1 file changed, 1 insertion(+)
++ grep -F 'df -h'
++ git -C /home/kali/labex-work/Git show HEAD:incident-notes.md
++ echo 'df -h not in hotfix commit (expected)'
+df -h not in hotfix commit (expected)
++ git -C /home/kali/labex-work/Git show HEAD:incident-notes.md
+17|12\26 if nginx fails: restart it using sudo systemctl start nginx ,also check logs using journalctl tail -n 15
+use uptime -p to view uptime in hours
+use uname -a for kernel and distro details
+use df to check space 
+use ss -tulnp to see process there states and pid
+
+use journalctl tail -n 15 to see recent logs
+use systemctl status nginx for seeing it state
++ cat /home/kali/labex-work/Git/incident-notes.md
+17|12\26 if nginx fails: restart it using sudo systemctl start nginx ,also check logs using journalctl tail -n 15
+use uptime -p to view uptime in hours
+use uname -a for kernel and distro details
+use df to check space 
+use ss -tulnp to see process there states and pid
+
+use journalctl tail -n 15 to see recent logs
+
+use systemctl status nginx for seeing it state
+use df -h to seee free space in human readable
+
++ git -C /home/kali/labex-work/Git stash list
++ git -C /home/kali/labex-work/Git status --short
+M  incident-notes.md
+?? scratch.txt
++ git -C /home/kali/labex-work/Git ls-files -u
++ git -C /home/kali/labex-work/Git diff --cached --stat
+ incident-notes.md | 3 +++
+ 1 file changed, 3 insertions(+)

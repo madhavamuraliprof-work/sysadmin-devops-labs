@@ -1,0 +1,30 @@
+Script started on 2026-12-23 22:35:57+05:30 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="71" LINES="32"]
+]0;rocky@localhost:~[?2004h[rocky@localhost ~]$ pwd
+[?2004l/home/rocky
+]0;rocky@localhost:~[?2004h[rocky@localhost ~]$ cd ..
+[?2004l]0;rocky@localhost:/home[?2004h[rocky@localhost home]$ cd 
+[?2004l]0;rocky@localhost:~[?2004h[rocky@localhost ~]$ ls
+[?2004lL01-orientation-2026-12-23.txt  L02-filesystem-2026-12-23.txt
+]0;rocky@localhost:~[?2004h[rocky@localhost ~]$ ls -a
+[?2004l[0m[01;34m.[0m              .bash_logout   L01-orientation-2026-12-23.txt  [01;34m.ssh[0m
+[01;34m..[0m             .bash_profile  L02-filesystem-2026-12-23.txt
+.bash_history  .bashrc        .lesshst
+]0;rocky@localhost:~[?2004h[rocky@localhost ~]$ cd ..
+[?2004l]0;rocky@localhost:/home[?2004h[rocky@localhost home]$ ls
+[?2004l[0m[01;34mrocky[0m
+]0;rocky@localhost:/home[?2004h[rocky@localhost home]$ cd rocky/
+[?2004l]0;rocky@localhost:~[?2004h[rocky@localhost ~]$ pwd
+[?2004l/home/rocky
+]0;rocky@localhost:~[?2004h[rocky@localhost ~]$ cd ..
+[?2004l]0;rocky@localhost:/home[?2004h[rocky@localhost home]$ pwd
+[?2004l/home
+]0;rocky@localhost:/home[?2004h[rocky@localhost home]$ cd rocky/
+[?2004l]0;rocky@localhost:~[?2004h[rocky@localhost ~]$ pwd
+[?2004l/home/rocky
+]0;rocky@localhost:~[?2004h[rocky@localhost ~]$ cd /home/rocky/
+[?2004l]0;rocky@localhost:~[?2004h[rocky@localhost ~]$ pwd
+[?2004l/home/rocky
+]0;rocky@localhost:~[?2004h[rocky@localhost ~]$ exit
+[?2004lexit
+
+Script done on 2026-12-23 22:39:14+05:30 [COMMAND_EXIT_CODE="0"]

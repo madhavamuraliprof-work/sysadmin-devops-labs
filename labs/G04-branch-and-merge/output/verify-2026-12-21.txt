@@ -1,0 +1,19 @@
+G04 raw checks — 2026-12-21
+=== branch --show-current ===
+master
+=== branch -v ===
+  fix-incident-note 0f9dfc5 new safety branch for testing is created with sample incident
+* master            0f9dfc5 new safety branch for testing is created with sample incident
+=== status --short ===
+?? scratch.txt
+=== log --oneline --graph --all --decorate -10 ===
+* 0f9dfc5 (HEAD -> master, fix-incident-note) new safety branch for testing is created with sample incident
+* 9ca826c git 1 is done
+=== merge-base --is-ancestor fix-incident-note master ===
+ancestor exit=0
+=== cat incident-notes.md ===
+17|12\26 if nginx fails: restart it using sudo systemctl start nginx ,also check logs using journalctl tail -n 15
+use uptime -p to view uptime in hours
+use uname -a for kernel and distro details
+=== cat scratch.txt ===
+sdfsfsfs

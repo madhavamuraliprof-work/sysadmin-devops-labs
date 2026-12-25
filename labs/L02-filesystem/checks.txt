@@ -1,0 +1,39 @@
+# L02 checks (drafted by coach before the lab; review every line before you begin)
+# Read-only checks. Run from ~/labex-work/sysadmin-devops-lab/labs/L02-filesystem/.
+# Remote host: rocky@192.168.116.133 (Rocky Linux 9.9, user rocky). No sudo.
+# Evidence: trainee records their own Rocky terminal session with script into
+# ~/L02-filesystem-2026-12-23.txt; coach copies it read-only to
+# output/filesystem-2026-12-23.txt and runs verify_lab.sh.
+
+# Objective 1 -> starting directory shown with pwd
+grep -nE '^\$ pwd|^\[rocky@localhost ~\]\$ pwd|^/home/rocky' output/filesystem-2026-12-23.txt
+
+# Objective 2 -> plain listing with ls
+grep -nE 'ls$|L01-orientation-2026-12-23.txt' output/filesystem-2026-12-23.txt
+
+# Objective 3 -> hidden entries with ls -a
+grep -nE 'ls -a|\.bash_history|\.\.' output/filesystem-2026-12-23.txt
+
+# Objective 4 -> relative move up with cd .. and pwd confirmation
+grep -nE 'cd \.\.|/home$' output/filesystem-2026-12-23.txt
+
+# Objective 5 -> relative cd rocky and absolute cd /home/rocky with pwd confirmation
+grep -nE 'cd rocky$|cd /home/rocky$|/home/rocky' output/filesystem-2026-12-23.txt
+
+# Objective 6 -> interactive prompt captured in the recording
+grep -nF '[rocky@localhost' output/filesystem-2026-12-23.txt | head -5
+
+# Objective 7 -> real dated script capture (start and done headers)
+grep -nE '^Script started on|^Script done on' output/filesystem-2026-12-23.txt
+
+# Objective 8 -> G07 working state in ~/labex-work/Git untouched
+git -C ~/labex-work/Git rev-parse HEAD
+git -C ~/labex-work/Git status --short
+git -C ~/labex-work/Git tag -l v0.9.0 v1.0.0
+git -C ~/labex-work/Git stash list
+
+# Objective 9 -> dated raw session saved in this lab folder
+ls -l output/filesystem-2026-12-23.txt
+
+# Objective 10 -> lab README written
+test -s README.md

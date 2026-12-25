@@ -1,0 +1,69 @@
+=== check of trainee's L02 script capture (22:35-22:39 IST, before README written) ===
+[PASS] Objective 1: starting directory shown with pwd
+       pwd -> /home/rocky
+[PASS] Objective 2: plain listing with ls
+       ls output captured
+[PASS] Objective 3: hidden entries with ls -a
+       dotfiles and . / .. shown
+[PASS] Objective 4: relative move up confirmed
+       cd .. -> /home
+[PASS] Objective 5: relative and absolute paths used
+       cd rocky + cd /home/rocky
+[PASS] Objective 6: interactive prompt captured
+       [rocky@localhost ~]$
+[PASS] Objective 7: real dated script capture
+       Script started on 2026-12-23 22:35:57+05:30 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="71" LINES="32"]
+[PASS] Objective 8: G07 Git state untouched
+       HEAD=93e1656, staged df -h, ?? scratch.txt, tags v0.9.0/v1.0.0
+[PASS] Objective 9: dated raw session saved
+       filesystem-2026-12-23.txt
+[FAIL] Objective 10: lab README written
+       missing or empty
+---
+RESULT: 9 pass, 1 fail
+=== final run after README written ===
+[PASS] Objective 1: starting directory shown with pwd
+       pwd -> /home/rocky
+[PASS] Objective 2: plain listing with ls
+       ls output captured
+[PASS] Objective 3: hidden entries with ls -a
+       dotfiles and . / .. shown
+[PASS] Objective 4: relative move up confirmed
+       cd .. -> /home
+[PASS] Objective 5: relative and absolute paths used
+       cd rocky + cd /home/rocky
+[PASS] Objective 6: interactive prompt captured
+       [rocky@localhost ~]$
+[PASS] Objective 7: real dated script capture
+       Script started on 2026-12-23 22:35:57+05:30 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="71" LINES="32"]
+[PASS] Objective 8: G07 Git state untouched
+       HEAD=93e1656, staged df -h, ?? scratch.txt, tags v0.9.0/v1.0.0
+[PASS] Objective 9: dated raw session saved
+       filesystem-2026-12-23.txt
+[PASS] Objective 10: lab README written
+       /home/kali/labex-work/sysadmin-devops-lab/labs/L02-filesystem/README.md
+---
+RESULT: 10 pass, 0 fail
+=== final run after interview answers and checklist ===
+[PASS] Objective 1: starting directory shown with pwd
+       pwd -> /home/rocky
+[PASS] Objective 2: plain listing with ls
+       ls output captured
+[PASS] Objective 3: hidden entries with ls -a
+       dotfiles and . / .. shown
+[PASS] Objective 4: relative move up confirmed
+       cd .. -> /home
+[PASS] Objective 5: relative and absolute paths used
+       cd rocky + cd /home/rocky
+[PASS] Objective 6: interactive prompt captured
+       [rocky@localhost ~]$
+[PASS] Objective 7: real dated script capture
+       Script started on 2026-12-23 22:35:57+05:30 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="71" LINES="32"]
+[PASS] Objective 8: G07 Git state untouched
+       HEAD=93e1656, staged df -h, ?? scratch.txt, tags v0.9.0/v1.0.0
+[PASS] Objective 9: dated raw session saved
+       filesystem-2026-12-23.txt
+[PASS] Objective 10: lab README written
+       /home/kali/labex-work/sysadmin-devops-lab/labs/L02-filesystem/README.md
+---
+RESULT: 10 pass, 0 fail

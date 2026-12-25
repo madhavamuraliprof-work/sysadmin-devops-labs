@@ -1,0 +1,80 @@
+[FAIL] Objective 1: no extra commit from message fix
+       commits since cc94e78 = 3 (expected 2)
+[FAIL] Objective 2: two atomic commits
+        HEAD: files=[incident-notes.md] +0 HEAD~1: files=[incident-notes.md] +1
+[PASS] Objective 3: specific commit messages
+       HEAD~1=[added logs checking  incident report] HEAD=[Revert "logs checking  incident report added"]
+[PASS] Objective 4: earlier history intact
+       cc94e78 is ancestor of HEAD
+[FAIL] Objective 5: note content preserved and extended
+       missing: new journalctl line
+[PASS] Objective 6a: no staged/unstaged tracked changes
+       tracked tree clean
+[PASS] Objective 6b: scratch.txt still untracked
+       ?? scratch.txt
+[PASS] Objective 7: dated output saved
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G05-clean-up-commit-history/output/verify-2026-12-22.txt
+[FAIL] Objective 8: lab README written
+       missing or empty
+---
+RESULT: 5 pass, 4 fail
+[PASS] Objective 1: no extra commit from message fix
+       commits since cc94e78 = 2
+[PASS] Objective 2: two atomic commits
+        HEAD: files=[incident-notes.md] +1 HEAD~1: files=[incident-notes.md] +2
+[PASS] Objective 3: specific commit messages
+       HEAD~1=[ports and process incident report] HEAD=[added logs checking  incident report]
+[PASS] Objective 4: earlier history intact
+       cc94e78 is ancestor of HEAD
+[FAIL] Objective 5: note content preserved and extended
+       missing: new journalctl line
+[FAIL] Objective 6a: no staged/unstaged tracked changes
+        M incident-notes.md
+[PASS] Objective 6b: scratch.txt still untracked
+       ?? scratch.txt
+[PASS] Objective 7: dated output saved
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G05-clean-up-commit-history/output/verify-2026-12-22.txt
+[FAIL] Objective 8: lab README written
+       missing or empty
+---
+RESULT: 6 pass, 3 fail
+[PASS] Objective 1: no extra commit from message fix
+       commits since cc94e78 = 2
+[PASS] Objective 2: two atomic commits
+        HEAD: files=[incident-notes.md] +1 HEAD~1: files=[incident-notes.md] +2
+[PASS] Objective 3: specific commit messages
+       HEAD~1=[ports and process incident report] HEAD=[ logs checking  incident report fixed]
+[PASS] Objective 4: earlier history intact
+       cc94e78 is ancestor of HEAD
+[PASS] Objective 5: note content preserved and extended
+       all expected lines found
+[PASS] Objective 6a: no staged/unstaged tracked changes
+       tracked tree clean
+[PASS] Objective 6b: scratch.txt still untracked
+       ?? scratch.txt
+[PASS] Objective 7: dated output saved
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G05-clean-up-commit-history/output/verify-2026-12-22.txt
+[FAIL] Objective 8: lab README written
+       missing or empty
+---
+RESULT: 8 pass, 1 fail
+[PASS] Objective 1: no extra commit from message fix
+       commits since cc94e78 = 2
+[PASS] Objective 2: two atomic commits
+        HEAD: files=[incident-notes.md] +1 HEAD~1: files=[incident-notes.md] +2
+[PASS] Objective 3: specific commit messages
+       HEAD~1=[ports and process incident report] HEAD=[ logs checking  incident report fixed]
+[PASS] Objective 4: earlier history intact
+       cc94e78 is ancestor of HEAD
+[PASS] Objective 5: note content preserved and extended
+       all expected lines found
+[PASS] Objective 6a: no staged/unstaged tracked changes
+       tracked tree clean
+[PASS] Objective 6b: scratch.txt still untracked
+       ?? scratch.txt
+[PASS] Objective 7: dated output saved
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G05-clean-up-commit-history/output/verify-2026-12-22.txt
+[PASS] Objective 8: lab README written
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G05-clean-up-commit-history/README.md
+---
+RESULT: 9 pass, 0 fail

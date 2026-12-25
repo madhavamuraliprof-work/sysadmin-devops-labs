@@ -1,0 +1,16 @@
+[PASS] Objective 1: both files created
+       incident-notes.md, scratch.txt present
+[PASS] Objective 2: realistic incident note
+       bytes=152
+[PASS] Objective 3: incident-notes.md staged
+       A  incident-notes.md
+[PASS] Objective 4: scratch.txt untracked
+       ?? scratch.txt
+[PASS] Objective 5: no new commit
+       HEAD=9ca826c
+[PASS] Objective 6: dated output saved
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G03-staging-incident-notes/output/verify-2026-12-21.txt
+[PASS] Objective 7: lab README written
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G03-staging-incident-notes/README.md
+---
+RESULT: 7 pass, 0 fail

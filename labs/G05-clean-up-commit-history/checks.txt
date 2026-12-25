@@ -1,0 +1,19 @@
+# G05 checks (drafted by coach; review every line before you rely on it)
+# Read-only checks. Paths are explicit so they work from anywhere.
+
+# Recent history: messages and files/lines per commit
+git -C ~/labex-work/Git log --format='%h %s' -6
+git -C ~/labex-work/Git show --stat --format='%h %s' HEAD
+git -C ~/labex-work/Git show --stat --format='%h %s' HEAD~1
+
+# Did the message fix add an extra commit? Count commits since the G04 endpoint
+git -C ~/labex-work/Git rev-list --count cc94e78..HEAD
+
+# Are the earlier commits still in history (not rewritten)?
+git -C ~/labex-work/Git merge-base --is-ancestor cc94e78 HEAD; echo "older history intact exit=$?"
+
+# Is the note content intact (old lines + two new lines)?
+cat ~/labex-work/Git/incident-notes.md
+
+# Any staged/unstaged tracked changes? Is scratch.txt still untracked?
+git -C ~/labex-work/Git status --short

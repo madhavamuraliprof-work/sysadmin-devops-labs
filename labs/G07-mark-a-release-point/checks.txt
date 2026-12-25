@@ -1,0 +1,22 @@
+# G07 checks (drafted by coach before the lab; review every line before you begin)
+# Read-only checks. Paths are explicit so they work from anywhere.
+
+# Which tags exist, and what kind is each?
+git -C ~/labex-work/Git tag -l
+git -C ~/labex-work/Git cat-file -t v1.0.0
+git -C ~/labex-work/Git cat-file -t v0.9.0
+
+# Where does each tag point?
+git -C ~/labex-work/Git rev-parse HEAD v1.0.0^{commit} v0.9.0^{commit}
+
+# Annotated tag details: tagger, date, message
+git -C ~/labex-work/Git for-each-ref --format='%(objecttype)|%(taggername)|%(taggeremail)|%(taggerdate:short)|%(contents:subject)' refs/tags/v1.0.0
+git -C ~/labex-work/Git tag -n99 -l v1.0.0 v0.9.0
+
+# No new commits on master since G06
+git -C ~/labex-work/Git log --format='%h %s' -3
+git -C ~/labex-work/Git rev-list --count 015faea..HEAD
+
+# G06 working state unchanged
+git -C ~/labex-work/Git status --short
+git -C ~/labex-work/Git stash list

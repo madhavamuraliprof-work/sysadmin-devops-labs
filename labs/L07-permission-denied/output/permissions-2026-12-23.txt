@@ -1,0 +1,340 @@
+Script started on 2026-12-23 22:51:33+05:30 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="71" LINES="32"]
+]0;rocky@localhost:~[?2004h[rocky@localhost ~]$ mkdir labexwor[K[K[K-work/L07
+[?2004lmkdir: cannot create directory ‘labex-work/L07’: No such file or directory
+]0;rocky@localhost:~[?2004h[rocky@localhost ~]$ mkdir labex-work/L07ilabex-work/L07ilabex-work/L07plabex-work/L07[1Plabex-work/L07[1Plabex-work/L07[1Plabex-work/L07-labex-work/L07plabex-work/L07 labex-work/L07
+[?2004l]0;rocky@localhost:~[?2004h[rocky@localhost ~]$ cd labex-work/L07/
+[?2004l]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ echo ""N"o"r"t"h"s"t"a"r"s" "o"p"s" "n"o"t"e"[C "[1P"[C >[1P>[C ticket.txt
+[?2004l]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ ls
+[?2004lticket.txt
+]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ ls -l
+[?2004ltotal 4
+-rw-r--r--. 1 rocky rocky 20 Dec 23 22:53 ticket.txt
+]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ chmod 000 ticket.txt 
+[?2004l]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ ls -l
+[?2004ltotal 4
+----------. 1 rocky rocky 20 Dec 23 22:53 ticket.txt
+]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ cat ticket.txt 
+[?2004lcat: ticket.txt: Permission denied
+]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ man chmod
+[?2004l[?1049h[22;0;0t[?1h=CHMOD(1)                    User Commands                    CHMOD(1)[m
+[m
+[1mNAME[0m[m
+       chmod - change file mode bits[m
+[m
+[1mSYNOPSIS[0m[m
+       [1mchmod [22m[[4mOPTION[24m]... [4mMODE[24m[[4m,MODE[24m]... [4mFILE[24m...[m
+       [1mchmod [22m[[4mOPTION[24m]... [4mOCTAL-MODE[24m [4mFILE[24m...[m
+       [1mchmod [22m[[4mOPTION[24m]... [4m--reference=RFILE[24m [4mFILE[24m...[m
+[m
+[1mDESCRIPTION[0m[m
+       This  manual  page  documents the GNU version of [1mchmod[22m.  [1mchmod[0m[m
+       changes the file mode bits of each  given  file  according  to[m
+       [4mmode[24m, which can be either a symbolic representation of changes[m
+       to make, or an octal number representing the bit  pattern  for[m
+       the new mode bits.[m
+[m
+       The      format      of      a      symbolic      mode      is[m
+       [[1mugoa[22m...][[[1m-+=[22m][[4mperms[24m...]...], where [4mperms[24m is either  zero  or[m
+       more  letters from the set [1mrwxXst[22m, or a single letter from the[m
+       set [1mugo[22m.  Multiple symbolic modes can be given,  separated  by[m
+       commas.[m
+[m
+       A combination of the letters [1mugoa [22mcontrols which users' access[m
+       to the file will be changed: the user who owns it  ([1mu[22m),  other[m
+       users  in  the file's group ([1mg[22m), other users not in the file's[m
+       group ([1mo[22m), or all users ([1ma[22m).  If none of these are given,  the[m
+       effect  is  as if ([1ma[22m) were given, but bits that are set in the[m
+       umask are not affected.[m
+[m
+       The operator [1m+ [22mcauses the selected file mode bits to be  added[m
+[7m Manual page chmod(1) line 1 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       to  the existing file mode bits of each file; [1m- [22mcauses them to[m
+[7m Manual page chmod(1) line 2 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       be removed; and [1m= [22mcauses them to be added  and  causes  unmen‐[m
+[7m Manual page chmod(1) line 3 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       tioned  bits  to  be  removed except that a directory's unmen‐[m
+[7m Manual page chmod(1) line 4 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       tioned set user and group ID bits are not affected.[m
+[7m Manual page chmod(1) line 5 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 6 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       The letters [1mrwxXst [22mselect file  mode  bits  for  the  affected[m
+[7m Manual page chmod(1) line 7 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       users:  read  ([1mr[22m),  write ([1mw[22m), execute (or search for directo‐[m
+[7m Manual page chmod(1) line 8 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       ries) ([1mx[22m), execute/search only if the file is a  directory  or[m
+[7m Manual page chmod(1) line 9 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       already  has execute permission for some user ([1mX[22m), set user or[m
+[7m Manual page chmod(1) line 10 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       group ID on execution ([1ms[22m), restricted deletion flag or  sticky[m
+[7m Manual page chmod(1) line 11 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       bit  ([1mt[22m).   Instead  of  one or more of these letters, you can[m
+[7m Manual page chmod(1) line 12 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       specify exactly  one  of  the  letters  [1mugo[22m:  the  permissions[m
+[7m Manual page chmod(1) line 13 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       granted  to  the  user  who owns the file ([1mu[22m), the permissions[m
+[7m Manual page chmod(1) line 14 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       granted to other users who are members  of  the  file's  group[m
+[7m Manual page chmod(1) line 15 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       ([1mg[22m),  and the permissions granted to users that are in neither[m
+[7m Manual page chmod(1) line 16 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       of the two preceding categories ([1mo[22m).[m
+[7m Manual page chmod(1) line 17 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 18 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       A numeric mode is from one to four octal digits (0-7), derived[m
+[7m Manual page chmod(1) line 19 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       by adding up the bits with values 4, 2, and 1.  Omitted digits[m
+[7m Manual page chmod(1) line 20 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       are assumed to be leading zeros.  The first digit selects  the[m
+[7m Manual page chmod(1) line 21 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       set  user  ID (4) and set group ID (2) and restricted deletion[m
+[7m Manual page chmod(1) line 22 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       or sticky (1) attributes.  The second  digit  selects  permis‐[m
+[7m Manual page chmod(1) line 23 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       sions for the user who owns the file: read (4), write (2), and[m
+[7m Manual page chmod(1) line 24 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       execute (1); the third selects permissions for other users  in[m
+[7m Manual page chmod(1) line 25 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       the  file's  group,  with  the same values; and the fourth for[m
+[7m Manual page chmod(1) line 26 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       other users not in the file's group, with the same values.[m
+[7m Manual page chmod(1) line 27 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 28 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       [1mchmod [22mnever changes the permissions  of  symbolic  links;  the[m
+[7m Manual page chmod(1) line 29 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       [1mchmod  [22msystem  call  cannot change their permissions.  This is[m
+[7m Manual page chmod(1) line 30 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       not a problem since the  permissions  of  symbolic  links  are[m
+[7m Manual page chmod(1) line 31 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       never  used.   However,  for  each symbolic link listed on the[m
+[7m Manual page chmod(1) line 32 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       command line, [1mchmod [22mchanges the permissions of the  pointed-to[m
+[7m Manual page chmod(1) line 33 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       file.   In  contrast, [1mchmod [22mignores symbolic links encountered[m
+[7m Manual page chmod(1) line 34 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       during recursive directory traversals.[m
+[7m Manual page chmod(1) line 35 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 36 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[1mSETUID AND SETGID BITS[0m[m
+[7m Manual page chmod(1) line 37 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       [1mchmod [22mclears the set-group-ID bit of a  regular  file  if  the[m
+[7m Manual page chmod(1) line 38 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       file's  group  ID does not match the user's effective group ID[m
+[7m Manual page chmod(1) line 39 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       or one of the user's supplementary group IDs, unless the  user[m
+[7m Manual page chmod(1) line 40 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       has appropriate privileges.  Additional restrictions may cause[m
+[7m Manual page chmod(1) line 41 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       the set-user-ID and set-group-ID bits of [4mMODE[24m or [4mRFILE[24m  to  be[m
+[7m Manual page chmod(1) line 42 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       ignored.   This behavior depends on the policy and functional‐[m
+[7m Manual page chmod(1) line 43 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       ity of the underlying [1mchmod [22msystem call.  When in doubt, check[m
+[7m Manual page chmod(1) line 44 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       the underlying system behavior.[m
+[7m Manual page chmod(1) line 45 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 46 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       For  directories  [1mchmod [22mpreserves set-user-ID and set-group-ID[m
+[7m Manual page chmod(1) line 47 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       bits unless you explicitly specify otherwise.  You can set  or[m
+[7m Manual page chmod(1) line 48 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       clear the bits with symbolic modes like [1mu+s [22mand [1mg-s[22m.  To clear[m
+[7m Manual page chmod(1) line 49 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       these bits for directories with a numeric mode requires an ad‐[m
+[7m Manual page chmod(1) line 50 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       ditional leading zero, or leading = like [1m00755 [22m, or [1m=755[0m[m
+[7m Manual page chmod(1) line 51 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 52 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[1mRESTRICTED DELETION FLAG OR STICKY BIT[0m[m
+[7m Manual page chmod(1) line 53 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       The  restricted  deletion  flag or sticky bit is a single bit,[m
+[7m Manual page chmod(1) line 54 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       whose interpretation depends on the file type.   For  directo‐[m
+[7m Manual page chmod(1) line 55 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       ries, it prevents unprivileged users from removing or renaming[m
+[7m Manual page chmod(1) line 56 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       a file in the directory unless they own the file or the direc‐[m
+[7m Manual page chmod(1) line 57 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       tory;  this is called the [4mrestricted[24m [4mdeletion[24m [4mflag[24m for the di‐[m
+[7m Manual page chmod(1) line 58 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       rectory, and is commonly found on  world-writable  directories[m
+[7m Manual page chmod(1) line 59 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       like  [1m/tmp[22m.   For regular files on some older systems, the bit[m
+[7m Manual page chmod(1) line 60 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       saves the program's text image on the swap device so  it  will[m
+[7m Manual page chmod(1) line 61 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       load more quickly when run; this is called the [4msticky[24m [4mbit[24m.[m
+[7m Manual page chmod(1) line 62 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 63 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[1mOPTIONS[0m[m
+[7m Manual page chmod(1) line 64 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       Change  the  mode  of  each  FILE  to MODE.  With [1m--reference[22m,[m
+[7m Manual page chmod(1) line 65 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       change the mode of each FILE to that of RFILE.[m
+[7m Manual page chmod(1) line 66 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 67 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       [1m-c[22m, [1m--changes[0m[m
+[7m Manual page chmod(1) line 68 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K              like verbose but report only when a change is made[m
+[7m Manual page chmod(1) line 69 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 70 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       [1m-f[22m, [1m--silent[22m, [1m--quiet[0m[m
+[7m Manual page chmod(1) line 71 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K              suppress most error messages[m
+[7m Manual page chmod(1) line 72 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 73 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       [1m-v[22m, [1m--verbose[0m[m
+[7m Manual page chmod(1) line 74 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K              output a diagnostic for every file processed[m
+[7m Manual page chmod(1) line 75 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 76 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       [1m--no-preserve-root[0m[m
+[7m Manual page chmod(1) line 77 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K              do not treat '/' specially (the default)[m
+[7m Manual page chmod(1) line 78 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 79 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       [1m--preserve-root[0m[m
+[7m Manual page chmod(1) line 80 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K              fail to operate recursively on '/'[m
+[7m Manual page chmod(1) line 81 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 82 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       [1m--reference[22m=[4mRFILE[0m[m
+[7m Manual page chmod(1) line 83 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K              use RFILE's mode instead of MODE values[m
+[7m Manual page chmod(1) line 84 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 85 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       [1m-R[22m, [1m--recursive[0m[m
+[7m Manual page chmod(1) line 86 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K              change files and directories recursively[m
+[7m Manual page chmod(1) line 87 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 88 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       [1m--help [22mdisplay this help and exit[m
+[7m Manual page chmod(1) line 89 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 90 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       [1m--version[0m[m
+[7m Manual page chmod(1) line 91 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K              output version information and exit[m
+[7m Manual page chmod(1) line 92 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 93 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       Each        MODE        is         of         the         form[m
+[7m Manual page chmod(1) line 94 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       '[ugoa]*([-+=]([rwxXst]*|[ugo]))+|[-+=][0-7]+'.[m
+[7m Manual page chmod(1) line 95 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 96 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[1mAUTHOR[0m[m
+[7m Manual page chmod(1) line 97 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       Written by David MacKenzie and Jim Meyering.[m
+[7m Manual page chmod(1) line 98 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 99 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[1mREPORTING BUGS[0m[m
+[7m Manual page chmod(1) line 100 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       GNU coreutils online help: <https://www.gnu.org/software/core‐[m
+[7m Manual page chmod(1) line 101 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       utils/>[m
+[7m Manual page chmod(1) line 102 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       Report  any  translation  bugs   to   <https://translationpro‐[m
+[7m Manual page chmod(1) line 103 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       ject.org/team/>[m
+[7m Manual page chmod(1) line 104 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 105 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[1mCOPYRIGHT[0m[m
+[7m Manual page chmod(1) line 106 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       Copyright  ©  2020  Free  Software  Foundation,  Inc.  License[m
+[7m Manual page chmod(1) line 107 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       GPLv3+:  GNU  GPL  version  3  or  later  <https://gnu.org/li‐[m
+[7m Manual page chmod(1) line 108 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       censes/gpl.html>.[m
+[7m Manual page chmod(1) line 109 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       This is free software: you are free to change and redistribute[m
+[7m Manual page chmod(1) line 110 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       it.  There is NO WARRANTY, to the extent permitted by law.[m
+[7m Manual page chmod(1) line 111 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 112 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[1mSEE ALSO[0m[m
+[7m Manual page chmod(1) line 113 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       chmod(2)[m
+[7m Manual page chmod(1) line 114 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 115 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       Full     documentation     <https://www.gnu.org/software/core‐[m
+[7m Manual page chmod(1) line 116 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       utils/chmod>[m
+[7m Manual page chmod(1) line 117 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       or available locally via: info '(coreutils) chmod invocation'[m
+[7m Manual page chmod(1) line 118 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page chmod(1) line 119 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[KGNU coreutils 8.32            June 2026                      CHMOD(1)[m
+[7m Manual page chmod(1) line 120 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       [1m--help [22mdisplay this help and exit[m
+[32;1H[K[7mManual page chmod(1) line 119/150 99% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7mManual page chmod(1) line 118/150 99% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM              change files and directories recursively[m
+[32;1H[K[7mManual page chmod(1) line 117/150 98% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       [1m-R[22m, [1m--recursive[0m[m
+[32;1H[K[7mManual page chmod(1) line 116/150 98% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7mManual page chmod(1) line 115/150 97% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM              use RFILE's mode instead of MODE values[m
+[32;1H[K[7mManual page chmod(1) line 114/150 97% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       [1m--reference[22m=[4mRFILE[0m[m
+[32;1H[K[7mManual page chmod(1) line 113/150 97% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7mManual page chmod(1) line 112/150 96% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM              fail to operate recursively on '/'[m
+[32;1H[K[7mManual page chmod(1) line 111/150 96% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       [1m--preserve-root[0m[m
+[32;1H[K[7mManual page chmod(1) line 110/150 96% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7mManual page chmod(1) line 109/150 95% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM              do not treat '/' specially (the default)[m
+[32;1H[K[7mManual page chmod(1) line 108/150 94% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       [1m--no-preserve-root[0m[m
+[32;1H[K[7mManual page chmod(1) line 107/150 93% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7mManual page chmod(1) line 106/150 92% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM              output a diagnostic for every file processed[m
+[32;1H[K[7mManual page chmod(1) line 105/150 92% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[1mCOPYRIGHT[0m[m
+[7mManual page chmod(1) line 106/150 92% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       Copyright  ©  2020  Free  Software  Foundation,  Inc.  License[m
+[7mManual page chmod(1) line 107/150 93% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       GPLv3+:  GNU  GPL  version  3  or  later  <https://gnu.org/li‐[m
+[7mManual page chmod(1) line 108/150 94% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       censes/gpl.html>.[m
+[7mManual page chmod(1) line 109/150 95% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       This is free software: you are free to change and redistribute[m
+[7mManual page chmod(1) line 110/150 96% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       it.  There is NO WARRANTY, to the extent permitted by law.[m
+[7mManual page chmod(1) line 111/150 96% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7mManual page chmod(1) line 112/150 96% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[1mSEE ALSO[0m[m
+[7mManual page chmod(1) line 113/150 97% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       chmod(2)[m
+[7mManual page chmod(1) line 114/150 97% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7mManual page chmod(1) line 115/150 97% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       Full     documentation     <https://www.gnu.org/software/core‐[m
+[7mManual page chmod(1) line 116/150 98% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       utils/chmod>[m
+[7mManual page chmod(1) line 117/150 98% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       or available locally via: info '(coreutils) chmod invocation'[m
+[7mManual page chmod(1) line 118/150 99% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7mManual page chmod(1) line 119/150 99% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[KGNU coreutils 8.32            June 2026                      CHMOD(1)[m
+[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[K[7mnual page chmod(1) line 120/150 (END) (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       [1m--help [22mdisplay this help and exit[m
+[32;1H[K[7mManual page chmod(1) line 119/150 99% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7mManual page chmod(1) line 118/150 99% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM              change files and directories recursively[m
+[32;1H[K[7mManual page chmod(1) line 117/150 98% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       [1m-R[22m, [1m--recursive[0m[m
+[32;1H[K[7mManual page chmod(1) line 116/150 98% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7mManual page chmod(1) line 115/150 97% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM              use RFILE's mode instead of MODE values[m
+[32;1H[K[7mManual page chmod(1) line 114/150 97% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       [1m--reference[22m=[4mRFILE[0m[m
+[32;1H[K[7mManual page chmod(1) line 113/150 97% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7mManual page chmod(1) line 112/150 96% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM              fail to operate recursively on '/'[m
+[32;1H[K[7mManual page chmod(1) line 111/150 96% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       [1m--preserve-root[0m[m
+[32;1H[K[7mManual page chmod(1) line 110/150 96% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7mManual page chmod(1) line 109/150 95% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM              do not treat '/' specially (the default)[m
+[32;1H[K[7mManual page chmod(1) line 108/150 94% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       [1m--no-preserve-root[0m[m
+[32;1H[K[7mManual page chmod(1) line 107/150 93% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7mManual page chmod(1) line 106/150 92% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM              output a diagnostic for every file processed[m
+[32;1H[K[7mManual page chmod(1) line 105/150 92% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       [1m-v[22m, [1m--verbose[0m[m
+[32;1H[K[7mManual page chmod(1) line 104/150 92% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7mManual page chmod(1) line 103/150 92% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM              suppress most error messages[m
+[32;1H[K[7mManual page chmod(1) line 102/150 91% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       [1m-f[22m, [1m--silent[22m, [1m--quiet[0m[m
+[32;1H[K[7mManual page chmod(1) line 101/150 91% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7mManual page chmod(1) line 100/150 90% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM              like verbose but report only when a change is made[m
+[32;1H[K[7m Manual page chmod(1) line 99/150 89% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       [1m-c[22m, [1m--changes[0m[m
+[32;1H[K[7m Manual page chmod(1) line 98/150 89% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7m Manual page chmod(1) line 97/150 89% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       change the mode of each FILE to that of RFILE.[m
+[32;1H[K[7m Manual page chmod(1) line 96/150 89% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       Change  the  mode  of  each  FILE  to MODE.  With [1m--reference[22m,[m
+[32;1H[K[7m Manual page chmod(1) line 95/150 89% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[1mOPTIONS[0m[m
+[32;1H[K[7m Manual page chmod(1) line 94/150 88% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7m Manual page chmod(1) line 93/150 87% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       load more quickly when run; this is called the [4msticky[24m [4mbit[24m.[m
+[32;1H[K[7m Manual page chmod(1) line 92/150 87% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       saves the program's text image on the swap device so  it  will[m
+[32;1H[K[7m Manual page chmod(1) line 91/150 86% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       like  [1m/tmp[22m.   For regular files on some older systems, the bit[m
+[32;1H[K[7m Manual page chmod(1) line 90/150 86% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       rectory, and is commonly found on  world-writable  directories[m
+[32;1H[K[7m Manual page chmod(1) line 89/150 86% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       tory;  this is called the [4mrestricted[24m [4mdeletion[24m [4mflag[24m for the di‐[m
+[32;1H[K[7m Manual page chmod(1) line 88/150 85% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       a file in the directory unless they own the file or the direc‐[m
+[32;1H[K[7m Manual page chmod(1) line 87/150 85% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       ries, it prevents unprivileged users from removing or renaming[m
+[32;1H[K[7m Manual page chmod(1) line 86/150 84% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       whose interpretation depends on the file type.   For  directo‐[m
+[32;1H[K[7m Manual page chmod(1) line 85/150 84% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       The  restricted  deletion  flag or sticky bit is a single bit,[m
+[32;1H[K[7m Manual page chmod(1) line 84/150 84% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[1mRESTRICTED DELETION FLAG OR STICKY BIT[0m[m
+[32;1H[K[7m Manual page chmod(1) line 83/150 83% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7m Manual page chmod(1) line 82/150 83% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       ditional leading zero, or leading = like [1m00755 [22m, or [1m=755[0m[m
+[32;1H[K[7m Manual page chmod(1) line 81/150 83% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       these bits for directories with a numeric mode requires an ad‐[m
+[32;1H[K[7m Manual page chmod(1) line 80/150 82% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       clear the bits with symbolic modes like [1mu+s [22mand [1mg-s[22m.  To clear[m
+[32;1H[K[7m Manual page chmod(1) line 79/150 82% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       bits unless you explicitly specify otherwise.  You can set  or[m
+[32;1H[K[7m Manual page chmod(1) line 78/150 82% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       For  directories  [1mchmod [22mpreserves set-user-ID and set-group-ID[m
+[32;1H[K[7m Manual page chmod(1) line 77/150 81% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7m Manual page chmod(1) line 76/150 80% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       the underlying system behavior.[m
+[32;1H[K[7m Manual page chmod(1) line 75/150 80% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       ity of the underlying [1mchmod [22msystem call.  When in doubt, check[m
+[32;1H[K[7m Manual page chmod(1) line 74/150 80% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       ignored.   This behavior depends on the policy and functional‐[m
+[32;1H[K[7m Manual page chmod(1) line 73/150 79% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       the set-user-ID and set-group-ID bits of [4mMODE[24m or [4mRFILE[24m  to  be[m
+[32;1H[K[7m Manual page chmod(1) line 72/150 79% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       has appropriate privileges.  Additional restrictions may cause[m
+[32;1H[K[7m Manual page chmod(1) line 71/150 78% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       or one of the user's supplementary group IDs, unless the  user[m
+[32;1H[K[7m Manual page chmod(1) line 70/150 78% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       file's  group  ID does not match the user's effective group ID[m
+[32;1H[K[7m Manual page chmod(1) line 69/150 78% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       [1mchmod [22mclears the set-group-ID bit of a  regular  file  if  the[m
+[32;1H[K[7m Manual page chmod(1) line 68/150 77% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[1mSETUID AND SETGID BITS[0m[m
+[32;1H[K[7m Manual page chmod(1) line 67/150 76% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7m Manual page chmod(1) line 66/150 76% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       during recursive directory traversals.[m
+[32;1H[K[7m Manual page chmod(1) line 65/150 76% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       file.   In  contrast, [1mchmod [22mignores symbolic links encountered[m
+[32;1H[K[7m Manual page chmod(1) line 64/150 75% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       command line, [1mchmod [22mchanges the permissions of the  pointed-to[m
+[32;1H[K[7m Manual page chmod(1) line 63/150 74% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       never  used.   However,  for  each symbolic link listed on the[m
+[32;1H[K[7m Manual page chmod(1) line 62/150 74% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       not a problem since the  permissions  of  symbolic  links  are[m
+[32;1H[K[7m Manual page chmod(1) line 61/150 73% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       [1mchmod  [22msystem  call  cannot change their permissions.  This is[m
+[32;1H[K[7m Manual page chmod(1) line 60/150 72% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       [1mchmod [22mnever changes the permissions  of  symbolic  links;  the[m
+[32;1H[K[7m Manual page chmod(1) line 59/150 71% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7m Manual page chmod(1) line 58/150 70% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       other users not in the file's group, with the same values.[m
+[32;1H[K[7m Manual page chmod(1) line 57/150 69% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       the  file's  group,  with  the same values; and the fourth for[m
+[32;1H[K[7m Manual page chmod(1) line 56/150 68% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       execute (1); the third selects permissions for other users  in[m
+[32;1H[K[7m Manual page chmod(1) line 55/150 67% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       sions for the user who owns the file: read (4), write (2), and[m
+[32;1H[K[7m Manual page chmod(1) line 54/150 66% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       or sticky (1) attributes.  The second  digit  selects  permis‐[m
+[32;1H[K[7m Manual page chmod(1) line 53/150 65% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       set  user  ID (4) and set group ID (2) and restricted deletion[m
+[32;1H[K[7m Manual page chmod(1) line 52/150 65% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       are assumed to be leading zeros.  The first digit selects  the[m
+[32;1H[K[7m Manual page chmod(1) line 51/150 65% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       by adding up the bits with values 4, 2, and 1.  Omitted digits[m
+[32;1H[K[7m Manual page chmod(1) line 50/150 64% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       A numeric mode is from one to four octal digits (0-7), derived[m
+[32;1H[K[7m Manual page chmod(1) line 49/150 63% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7m Manual page chmod(1) line 48/150 61% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       of the two preceding categories ([1mo[22m).[m
+[32;1H[K[7m Manual page chmod(1) line 47/150 61% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       ([1mg[22m),  and the permissions granted to users that are in neither[m
+[32;1H[K[7m Manual page chmod(1) line 46/150 59% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       granted to other users who are members  of  the  file's  group[m
+[32;1H[K[7m Manual page chmod(1) line 45/150 59% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       granted  to  the  user  who owns the file ([1mu[22m), the permissions[m
+[32;1H[K[7m Manual page chmod(1) line 44/150 59% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       specify exactly  one  of  the  letters  [1mugo[22m:  the  permissions[m
+[32;1H[K[7m Manual page chmod(1) line 43/150 58% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       bit  ([1mt[22m).   Instead  of  one or more of these letters, you can[m
+[32;1H[K[7m Manual page chmod(1) line 42/150 57% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       group ID on execution ([1ms[22m), restricted deletion flag or  sticky[m
+[32;1H[K[7m Manual page chmod(1) line 41/150 56% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       already  has execute permission for some user ([1mX[22m), set user or[m
+[32;1H[K[7m Manual page chmod(1) line 40/150 55% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       ries) ([1mx[22m), execute/search only if the file is a  directory  or[m
+[32;1H[K[7m Manual page chmod(1) line 39/150 54% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       users:  read  ([1mr[22m),  write ([1mw[22m), execute (or search for directo‐[m
+[32;1H[K[7m Manual page chmod(1) line 38/150 53% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       The letters [1mrwxXst [22mselect file  mode  bits  for  the  affected[m
+[32;1H[K[7m Manual page chmod(1) line 37/150 52% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
+[32;1H[K[7m Manual page chmod(1) line 36/150 52% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       tioned set user and group ID bits are not affected.[m
+[32;1H[K[7m Manual page chmod(1) line 35/150 52% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       tioned  bits  to  be  removed except that a directory's unmen‐[m
+[32;1H[K[7m Manual page chmod(1) line 34/150 51% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       be removed; and [1m= [22mcauses them to be added  and  causes  unmen‐[m
+[32;1H[K[7m Manual page chmod(1) line 33/150 50% (press h for help or q to quit)[27m[K[K[?1l>[?1049l[23;0;0t]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ chmod +y[K[Ku+r ticket.txt 
+[?2004l]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ ls -l
+[?2004ltotal 4
+-r--------. 1 rocky rocky 20 Dec 23 22:53 ticket.txt
+]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ cat ticket.txt 
+[?2004lNorthstars ops note
+]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ [7mprintf '#!/bin/bash\necho "L07 OK"\n' > check.sh[27m [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cprintf '#!/bin/bash\necho "L07 OK"\n' > check.sh [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Kh
+[?2004l]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ ls
+[?2004lcheck.sh  ticket.txt
+]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ ls -l
+[?2004ltotal 8
+-rw-r--r--. 1 rocky rocky 26 Dec 23 22:58 check.sh
+-r--------. 1 rocky rocky 20 Dec 23 22:53 ticket.txt
+]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ ./check.sh
+[?2004lbash: ./check.sh: Permission denied
+]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ chmod u+x check.sh 
+[?2004l]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ ./check.sh 
+[?2004lL07 OK
+]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ echo ""h"e"l"l"o"[C>text.txt
+[?2004l]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ echo ""d"f" "-"h"[C>checkdisk.sh
+[?2004l]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ ls -l
+[?2004ltotal 16
+-rw-r--r--. 1 rocky rocky  6 Dec 23 23:01 checkdisk.sh
+-rwxr--r--. 1 rocky rocky 26 Dec 23 22:58 [0m[01;32mcheck.sh[0m
+-rw-r--r--. 1 rocky rocky  6 Dec 23 23:00 text.txt
+-r--------. 1 rocky rocky 20 Dec 23 22:53 ticket.txt
+]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ chmod +000 text.txt 
+[?2004l]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ cat text.txt 
+[?2004lhello
+]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ cat text.txt [7@hmod +000[C[C[C[C[C[C[C[C[C[C[1P
+[?2004l]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ chmod 000 text.txt [6Pat[C[C[C[C[C[C[C[C[C[C
+[?2004lcat: text.txt: Permission denied
+]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ chmoa[Kd u+r text.txt 
+[?2004l]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ cat text.txt 
+[?2004lhello
+]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ ./check.sh [K[K[K[Kdisk.sh
+[?2004lbash: ./checkdisk.sh: Permission denied
+]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ chmao[K[Kod u+x
+[?2004lchmod: missing operand after ‘u+x’
+Try 'chmod --help' for more information.
+]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ chmod u+x checkdisk.sh 
+[?2004l]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ ls
+[?2004l[0m[01;32mcheckdisk.sh[0m  [01;32mcheck.sh[0m  text.txt  ticket.txt
+]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ ./checkdisk.sh 
+[?2004lFilesystem            Size  Used Avail Use% Mounted on
+devtmpfs              812M     0  812M   0% /dev
+tmpfs                 836M     0  836M   0% /dev/shm
+tmpfs                 335M  6.3M  328M   2% /run
+/dev/mapper/rlm-root   27G  2.0G   25G   8% /
+/dev/nvme0n1p1        960M  262M  699M  28% /boot
+tmpfs                 168M     0  168M   0% /run/user/1000
+]0;rocky@localhost:~/labex-work/L07[?2004h[rocky@localhost L07]$ exit
+[?2004lexit
+
+Script done on 2026-12-23 23:03:10+05:30 [COMMAND_EXIT_CODE="0"]

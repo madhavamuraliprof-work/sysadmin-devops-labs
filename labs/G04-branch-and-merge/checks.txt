@@ -1,0 +1,19 @@
+# G04 checks (written after the lab work, before verification)
+# Read-only checks. Paths are explicit so they work from anywhere.
+
+# Which branch am I on, and do both branches exist?
+git -C ~/labex-work/Git branch --show-current
+git -C ~/labex-work/Git branch -v
+
+# Did the fix commit land on master?
+git -C ~/labex-work/Git log --oneline --graph --all --decorate -10
+git -C ~/labex-work/Git merge-base --is-ancestor fix-incident-note master; echo "ancestor exit=$?"
+
+# Is the merged note present on master with the follow-up line?
+cat ~/labex-work/Git/incident-notes.md
+
+# Is the tree clean apart from the throwaway file?
+git -C ~/labex-work/Git status --short
+
+# Confirm the throwaway file is still untracked
+cat ~/labex-work/Git/scratch.txt

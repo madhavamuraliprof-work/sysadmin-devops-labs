@@ -1,0 +1,28 @@
+===VERIFY G01 2026-12-19===
+===PWD===
+/home/kali/labex-work/Git
+===IS_GIT_REPO===
+true
+===BRANCH===
+master
+===LOCAL_USER_NAME===
+Madhavamurali
+===LOCAL_USER_EMAIL===
+madhav-prof@gmail.com
+===STATUS===
+On branch master
+nothing to commit, working tree clean
+===LOG_ONELINE===
+9ca826c git 1 is done
+===LOG_FULLER===
+commit 9ca826cb1d4e6b8984370d41f0cc4374127aeba8
+Author:     Madhavamurali <madhav-prof@gmail.com>
+AuthorDate: Sat Dec 19 12:43:21 2026 -0500
+Commit:     Madhavamurali <madhav-prof@gmail.com>
+CommitDate: Sat Dec 19 12:43:21 2026 -0500
+
+    git 1 is done
+===FILES===
+./note.txt
+===NOTE_CONTENT===
+note is written

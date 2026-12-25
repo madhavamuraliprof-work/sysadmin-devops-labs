@@ -1,0 +1,31 @@
++ git -C /home/kali/labex-work/Git log '--format=%h %s' -6
+015faea  logs checking  incident report fixed
+a4d5e9d ports and process incident report
+cc94e78 redo new safety branch for testing is created with sample incident
+0f9dfc5 new safety branch for testing is created with sample incident
+9ca826c git 1 is done
++ git -C /home/kali/labex-work/Git show --stat '--format=%h %s' HEAD
+015faea  logs checking  incident report fixed
+
+ incident-notes.md | 1 +
+ 1 file changed, 1 insertion(+)
++ git -C /home/kali/labex-work/Git show --stat '--format=%h %s' HEAD~1
+a4d5e9d ports and process incident report
+
+ incident-notes.md | 2 ++
+ 1 file changed, 2 insertions(+)
++ git -C /home/kali/labex-work/Git rev-list --count cc94e78..HEAD
+2
++ git -C /home/kali/labex-work/Git merge-base --is-ancestor cc94e78 HEAD
++ echo 'older history intact exit=0'
+older history intact exit=0
++ cat /home/kali/labex-work/Git/incident-notes.md
+17|12\26 if nginx fails: restart it using sudo systemctl start nginx ,also check logs using journalctl tail -n 15
+use uptime -p to view uptime in hours
+use uname -a for kernel and distro details
+use df to check space 
+use ss -tulnp to see process there states and pid
+
+use journalctl tail -n 15 to see recent logs
++ git -C /home/kali/labex-work/Git status --short
+?? scratch.txt

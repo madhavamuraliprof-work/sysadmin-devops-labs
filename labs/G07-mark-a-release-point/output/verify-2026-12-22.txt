@@ -1,0 +1,60 @@
+[FAIL] Objective 1: v1.0.0 is annotated
+       object type=missing (expected tag)
+[FAIL] Objective 2: v1.0.0 points at HEAD
+       tag=v1.0.0^{commit} HEAD=93e1656
+[FAIL] Objective 3: tagger and message present
+       missing tagger/date/message
+[FAIL] Objective 4: v0.9.0 is lightweight
+       object type=missing (expected commit)
+[FAIL] Objective 5: v0.9.0 points at G05 endpoint
+       tag=v0.9.0^{commit} expected=015faea
+[PASS] Objective 6: no new commits
+       commits since 015faea = 1
+[PASS] Objective 7: G06 working state intact
+       staged df -h edit, ?? scratch.txt, empty stash
+[PASS] Objective 8: dated output saved
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G07-mark-a-release-point/output/verify-2026-12-22.txt
+[FAIL] Objective 9: lab README written
+       missing or empty
+---
+RESULT: 3 pass, 6 fail
+[PASS] Objective 1: v1.0.0 is annotated
+       object type=tag
+[PASS] Objective 2: v1.0.0 points at HEAD
+       93e1656
+[PASS] Objective 3: tagger and message present
+       Madhavamurali 2026-12-22 [hotfix]
+[PASS] Objective 4: v0.9.0 is lightweight
+       object type=commit
+[PASS] Objective 5: v0.9.0 points at G05 endpoint
+       015faea
+[PASS] Objective 6: no new commits
+       commits since 015faea = 1
+[PASS] Objective 7: G06 working state intact
+       staged df -h edit, ?? scratch.txt, empty stash
+[PASS] Objective 8: dated output saved
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G07-mark-a-release-point/output/verify-2026-12-22.txt
+[FAIL] Objective 9: lab README written
+       missing or empty
+---
+RESULT: 8 pass, 1 fail
+[PASS] Objective 1: v1.0.0 is annotated
+       object type=tag
+[PASS] Objective 2: v1.0.0 points at HEAD
+       93e1656
+[PASS] Objective 3: tagger and message present
+       Madhavamurali 2026-12-22 [hotfix]
+[PASS] Objective 4: v0.9.0 is lightweight
+       object type=commit
+[PASS] Objective 5: v0.9.0 points at G05 endpoint
+       015faea
+[PASS] Objective 6: no new commits
+       commits since 015faea = 1
+[PASS] Objective 7: G06 working state intact
+       staged df -h edit, ?? scratch.txt, empty stash
+[PASS] Objective 8: dated output saved
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G07-mark-a-release-point/output/verify-2026-12-22.txt
+[PASS] Objective 9: lab README written
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G07-mark-a-release-point/README.md
+---
+RESULT: 9 pass, 0 fail

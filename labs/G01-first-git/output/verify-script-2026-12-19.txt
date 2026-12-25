@@ -1,0 +1,10 @@
+[PASS] Objective 1: git repo exists
+       path=/home/kali/labex-work/Git
+[PASS] Objective 2: local identity configured
+       user.name=Madhavamurali user.email=madhav-prof@gmail.com
+[PASS] Objective 3: notebook file committed in history
+       files=1 commits=1 sample=/home/kali/labex-work/Git/note.txt
+[PASS] Objective 4: clean repo on a branch with commit
+       branch=master commits=1
+---
+RESULT: 4 pass, 0 fail

@@ -1,0 +1,20 @@
+[FAIL] Objective 1: Rocky identity confirmed
+       user=rocky uid=1000 home=/home/rocky raw_file=missing
+[FAIL] Objective 2: host, OS, kernel confirmed
+       host=localhost.localdomain os=NAME="Rocky Linux" VERSION="9.9 (Blue Onyx)" ID="rocky"  kernel=5.14.0-741.22.1.el9_9.x86_64
+[FAIL] Objective 3: location and date confirmed
+       pwd=/home/rocky date=2026-12-23
+[FAIL] Objective 4: prompt format read
+       PS1=[[\u@\h \W]\$ ], raw prompt not captured in 
+[FAIL] Objective 5: help and syntax error captured
+       need --help/man use and one real error message in 
+[FAIL] Objective 6: RHEL/RHCSA facts noted
+       dnf=/usr/bin/dnf rpm=/usr/bin/rpm SELinux=Enforcing
+[PASS] Objective 7: G07 Git state untouched
+       HEAD=93e1656, staged df -h, ?? scratch.txt, tags v0.9.0/v1.0.0
+[FAIL] Objective 8: dated raw output saved
+       no output/orientation-*.txt found
+[FAIL] Objective 9: lab README written
+       missing or empty
+---
+RESULT: 1 pass, 8 fail

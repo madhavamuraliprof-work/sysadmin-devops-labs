@@ -1,0 +1,25 @@
+=== broken state, before L07 run ===
+[FAIL] Objective 1: real dated script capture
+       missing Script started / done headers in /home/kali/labex-work/sysadmin-devops-lab/labs/L07-permission-denied/output/permissions-2026-12-23.txt
+[FAIL] Objective 2: practice workspace created
+       need mkdir -p and cd into ~/labex-work/L07 in /home/kali/labex-work/sysadmin-devops-lab/labs/L07-permission-denied/output/permissions-2026-12-23.txt
+[FAIL] Objective 3: mode bits inspected with ls -l
+       need ls -l on ticket.txt or check.sh in /home/kali/labex-work/sysadmin-devops-lab/labs/L07-permission-denied/output/permissions-2026-12-23.txt
+[FAIL] Objective 4: read denial reproduced
+       need real cat denial in /home/kali/labex-work/sysadmin-devops-lab/labs/L07-permission-denied/output/permissions-2026-12-23.txt
+[FAIL] Objective 5: read bit restored
+       need chmod ticket.txt and successful cat in /home/kali/labex-work/sysadmin-devops-lab/labs/L07-permission-denied/output/permissions-2026-12-23.txt
+[FAIL] Objective 6: execute denial reproduced
+       need real ./check.sh denial in /home/kali/labex-work/sysadmin-devops-lab/labs/L07-permission-denied/output/permissions-2026-12-23.txt
+[FAIL] Objective 7: execute bit restored
+       need chmod check.sh and successful ./check.sh in /home/kali/labex-work/sysadmin-devops-lab/labs/L07-permission-denied/output/permissions-2026-12-23.txt
+[FAIL] Objective 8: final modes readable/runnable, no sudo
+       live=[unreachable] sudo_lines=0
+[PASS] Objective 9: G07 Git state untouched
+       HEAD=93e1656, staged df -h, ?? scratch.txt, tags v0.9.0/v1.0.0
+[FAIL] Objective 10: dated raw session saved
+       missing or empty: /home/kali/labex-work/sysadmin-devops-lab/labs/L07-permission-denied/output/permissions-2026-12-23.txt
+[FAIL] Objective 11: lab README written
+       missing or empty
+---
+RESULT: 1 pass, 10 fail

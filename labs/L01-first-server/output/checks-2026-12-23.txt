@@ -1,0 +1,45 @@
+=== L01 checks: coach-collected read-only SSH session on rocky@192.168.116.133 (2026-12-23) ===
+=== No sudo, no system changes; raw output, unedited ===
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+$ id -un; id -u; id; printf "HOME=%s\n" "$HOME"
+rocky
+1000
+uid=1000(rocky) gid=1000(rocky) groups=1000(rocky),10(wheel) context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+HOME=/home/rocky
+$ hostname; grep -E "^(NAME|VERSION|ID|PRETTY_NAME)=" /etc/os-release; uname -srm
+localhost.localdomain
+NAME="Rocky Linux"
+VERSION="9.9 (Blue Onyx)"
+ID="rocky"
+PRETTY_NAME="Rocky Linux 9.9 (Blue Onyx)"
+Linux 5.14.0-741.22.1.el9_9.x86_64 x86_64
+$ pwd; date "+%F %T %Z"
+/home/rocky
+2026-12-23 21:19:05 IST
+$ id --help | head -8
+Usage: id [OPTION]... [USER]...
+Print user and group information for each specified USER,
+or (when USER omitted) for the current user.
+
+  -a             ignore, for compatibility with other versions
+  -Z, --context  print only the security context of the process
+  -g, --group    print only the effective group ID
+  -G, --groups   print all group IDs
+$ id --bogus-option
+id: unrecognized option '--bogus-option'
+Try 'id --help' for more information.
+$ command -v dnf rpm getenforce firewall-cmd
+/usr/bin/dnf
+/usr/bin/rpm
+/usr/sbin/getenforce
+/usr/bin/firewall-cmd
+$ getenforce
+Enforcing
+$ firewall-cmd --state
+ERROR:dbus.proxies:Introspect error on :1.3:/org/fedoraproject/FirewallD1: dbus.exceptions.DBusException: org.fedoraproject.FirewallD1.NotAuthorizedException: Not Authorized(uid): org.fedoraproject.FirewallD1.info
+Authorization failed.
+    Make sure polkit agent is running or run the application as superuser.
+$ ssh -tt rocky@192.168.116.133 "bash -ic ..."  (interactive prompt)
+PS1=[[\u@\h \W]\$ ]

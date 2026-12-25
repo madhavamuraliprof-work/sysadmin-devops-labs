@@ -1,0 +1,132 @@
+[FAIL] Objective 1: one hotfix commit on master
+       branch=master, commits since 015faea=2
+[FAIL] Objective 2: atomic hotfix commit with clear message
+       files=[incident-notes.md] +1 msg=[added test2 correct]
+[PASS] Objective 3: paused edit kept out of hotfix
+       df -h not in committed hotfix
+[FAIL] Objective 4: hotfix line committed
+       systemctl status nginx missing from HEAD
+[FAIL] Objective 5: paused edit restored uncommitted
+       df -h missing from working file; no unstaged incident-notes.md change
+[PASS] Objective 6: stash cleaned up
+       stash list empty
+[PASS] Objective 7a: nothing staged
+       no staged changes
+[PASS] Objective 7b: scratch.txt untracked
+       ?? scratch.txt
+[PASS] Objective 8: dated output saved
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G06-pause-work-for-hotfix/output/verify-2026-12-22.txt
+[FAIL] Objective 9: lab README written
+       missing or empty
+---
+RESULT: 5 pass, 5 fail
+[FAIL] Objective 1: one hotfix commit on master
+       branch=master, commits since 015faea=3
+[PASS] Objective 2: atomic hotfix commit with clear message
+       files=[incident-notes.md] +1 msg=[added nginc status]
+[PASS] Objective 3: paused edit kept out of hotfix
+       df -h not in committed hotfix
+[PASS] Objective 4: hotfix line committed
+       systemctl status nginx in HEAD
+[FAIL] Objective 5: paused edit restored uncommitted
+       df -h present in working file; no unstaged incident-notes.md change
+[FAIL] Objective 6: stash cleaned up
+       stash@{0}: WIP on master: de9baf5 added test2 correct
+[FAIL] Objective 7a: nothing staged
+       incident-notes.md
+[PASS] Objective 7b: scratch.txt untracked
+       ?? scratch.txt
+[PASS] Objective 8: dated output saved
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G06-pause-work-for-hotfix/output/verify-2026-12-22.txt
+[FAIL] Objective 9: lab README written
+       missing or empty
+---
+RESULT: 5 pass, 5 fail
+[PASS] Objective 1: one hotfix commit on master
+       branch=master, commits since 015faea=1
+[PASS] Objective 2: atomic hotfix commit with clear message
+       files=[incident-notes.md] +1 msg=[added nginc status]
+[PASS] Objective 3: paused edit kept out of hotfix
+       df -h not in committed hotfix
+[PASS] Objective 4: hotfix line committed
+       systemctl status nginx in HEAD
+[FAIL] Objective 5: paused edit restored uncommitted
+       df -h present in working file; no unstaged incident-notes.md change
+[PASS] Objective 6: stash cleaned up
+       stash list empty
+[FAIL] Objective 7a: nothing staged
+       incident-notes.md
+[PASS] Objective 7b: scratch.txt untracked
+       ?? scratch.txt
+[PASS] Objective 8: dated output saved
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G06-pause-work-for-hotfix/output/verify-2026-12-22.txt
+[FAIL] Objective 9: lab README written
+       missing or empty
+---
+RESULT: 7 pass, 3 fail
+[PASS] Objective 1: one hotfix commit on master
+       branch=master, commits since 015faea=1
+[PASS] Objective 2: atomic hotfix commit with clear message
+       files=[incident-notes.md] +1 msg=[added nginc status]
+[PASS] Objective 3: paused edit kept out of hotfix
+       df -h not in committed hotfix
+[PASS] Objective 4: hotfix line committed
+       systemctl status nginx in HEAD
+[FAIL] Objective 5: paused edit restored uncommitted
+       df -h present in working file; no uncommitted incident-notes.md change
+[PASS] Objective 6: stash cleaned up
+       stash list empty
+[FAIL] Objective 7a: conflict resolved
+       unmerged index entries present
+[PASS] Objective 7b: scratch.txt untracked
+       ?? scratch.txt
+[PASS] Objective 8: dated output saved
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G06-pause-work-for-hotfix/output/verify-2026-12-22.txt
+[FAIL] Objective 9: lab README written
+       missing or empty
+---
+RESULT: 7 pass, 3 fail
+[PASS] Objective 1: one hotfix commit on master
+       branch=master, commits since 015faea=1
+[PASS] Objective 2: atomic hotfix commit with clear message
+       files=[incident-notes.md] +1 msg=[added nginx status]
+[PASS] Objective 3: paused edit kept out of hotfix
+       df -h not in committed hotfix
+[PASS] Objective 4: hotfix line committed
+       systemctl status nginx in HEAD
+[PASS] Objective 5: paused edit restored uncommitted
+       df -h present in working file; uncommitted modification present
+[PASS] Objective 6: stash cleaned up
+       stash list empty
+[PASS] Objective 7a: conflict resolved
+       no unmerged index entries
+[PASS] Objective 7b: scratch.txt untracked
+       ?? scratch.txt
+[PASS] Objective 8: dated output saved
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G06-pause-work-for-hotfix/output/verify-2026-12-22.txt
+[FAIL] Objective 9: lab README written
+       missing or empty
+---
+RESULT: 9 pass, 1 fail
+[PASS] Objective 1: one hotfix commit on master
+       branch=master, commits since 015faea=1
+[PASS] Objective 2: atomic hotfix commit with clear message
+       files=[incident-notes.md] +1 msg=[added nginx status]
+[PASS] Objective 3: paused edit kept out of hotfix
+       df -h not in committed hotfix
+[PASS] Objective 4: hotfix line committed
+       systemctl status nginx in HEAD
+[PASS] Objective 5: paused edit restored uncommitted
+       df -h present in working file; uncommitted modification present
+[PASS] Objective 6: stash cleaned up
+       stash list empty
+[PASS] Objective 7a: conflict resolved
+       no unmerged index entries
+[PASS] Objective 7b: scratch.txt untracked
+       ?? scratch.txt
+[PASS] Objective 8: dated output saved
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G06-pause-work-for-hotfix/output/verify-2026-12-22.txt
+[PASS] Objective 9: lab README written
+       /home/kali/labex-work/sysadmin-devops-lab/labs/G06-pause-work-for-hotfix/README.md
+---
+RESULT: 10 pass, 0 fail
